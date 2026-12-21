@@ -59,7 +59,7 @@ function renderDownloads() {
     const arm = cpu === 'arm64';
     const label = mac
       ? arm
-        ? 'Apple silicon'
+        ? 'Apple silicon · ' + localText('Preview', '预览', 'プレビュー')
         : 'Intel Mac'
       : (win ? 'Windows ' : 'Linux ') + (arm ? 'ARM64' : 'x64');
     return option(
@@ -91,6 +91,15 @@ function renderDownloads() {
       ? '<div class="buildpair">' + row('x64') + row('arm64') + '</div>'
       : option('installer', auto, 'install.sh · x64 + ARM64', true)) +
     '<p>' +
+    (mac
+      ? '<strong>' +
+        localText(
+          'Apple silicon is in preview. ',
+          'Apple 芯片版目前为预览版。',
+          'Apple シリコン版はプレビューです。',
+        ) +
+        '</strong>'
+      : '') +
     notes +
     '</p>' +
     (win
