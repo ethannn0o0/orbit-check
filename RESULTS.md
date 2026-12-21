@@ -34,3 +34,25 @@ node bin/orbit-check.mjs run -m granite3.3:2b --repeat 3 --out test-granite
 ```
 
 Repeat using the same versions when possible. Then vary one item and attach a reviewed Markdown report. Differences are useful.
+
+## Nine additional builds · Orbit Check 0.3.0
+
+2026-12-21 UTC. Same Windows 11 x64 PC, RTX 5080, OpenCode 2.6.6, Ollama 0.40.25. The private Ollama service requested a 65,536-token context. Effective allocations were not recorded per model. One native probe and three independent EDIT-01 trials per build. Select a tag to inspect the underlying measurement.
+
+| Tag | Quantization | Digest | Native call | Attempts in order | Edits |
+| --- | --- | --- | --- | --- | ---: |
+| [qwen3.5:9b](https://ethannn0o0.github.io/orbit-check-registry/r/a6a43c0c3085075b3814995a/) | Q4_K_M | 56671c2ab938 | PASS | PASS / PASS / PASS | 3/3 |
+| [llama3.1:8b](https://ethannn0o0.github.io/orbit-check-registry/r/808099d719ff8bfb2362da2e/) | Q4_K_M | 46e0c10c039e | PASS | F03 / F03 / F03 | 0/3 |
+| [gemma4:e2b](https://ethannn0o0.github.io/orbit-check-registry/r/92ee604f1cf9c7346ca63595/) | Q4_K_M | b37049369adf | PASS | PASS / PASS / PASS | 3/3 |
+| [gpt-oss:20b](https://ethannn0o0.github.io/orbit-check-registry/r/171efb99e61521f3ff3d4f35/) | MXFP4 | f38aa0c53da5 | PASS | PASS / PASS / PASS | 3/3 |
+| [deepseek-r1:7b](https://ethannn0o0.github.io/orbit-check-registry/r/3feaacba61d688a4f457e6cd/) | Q4_K_M | 755ced02ce7b | TOOL_TEXT | F01 / F01 / F01 | 0/3 |
+| [qwen3:8b](https://ethannn0o0.github.io/orbit-check-registry/r/3c465f19deebbd360162b585/) | Q4_K_M | 500a1f067a9f | PASS | PASS / PASS / PASS | 3/3 |
+| [mistral:7b](https://ethannn0o0.github.io/orbit-check-registry/r/f86e0f971e029cca4546c640/) | Q4_K_M | 6577803aa9a0 | PASS | F01 / F01 / F01 | 0/3 |
+| [qwen2.5-coder:7b](https://ethannn0o0.github.io/orbit-check-registry/r/6f1068fbcbd27eaba10d340d/) | Q4_K_M | dae161e27b0e | TOOL_TEXT | F01 / F01 / F01 | 0/3 |
+| [phi4-mini:3.8b](https://ethannn0o0.github.io/orbit-check-registry/r/bd41931d1371335da81bc30f/) | Q4_K_M | 78fad5d182a7 | TOOL_TEXT | F01 / F01 / F01 | 0/3 |
+
+F01 means the file stayed unchanged. F03 means the contents changed but the expected status=ready line was missing. TOOL_TEXT indicates that the native probe did not produce the required structured call. Failure in one probe does not identify which component caused it.
+
+Across the two series, 17 of 42 edit attempts passed, including one recovered edit in the pilot. All measurements came from one machine and one synthetic file task. The registry records independent community contributions separately. [Choose a retest and copy the CLI command](https://ethannn0o0.github.io/orbit-check/#results).
+
+这一轮新增 9 个模型版本，27 次编辑通过 12 次。Llama 3.1 8B 文件有变化但缺少目标行，Mistral 7B 则保持原样。两者都通过了原生工具调用。两批共 14 个版本、42 次编辑，其中 17 次通过，包含 1 次出错后恢复。所有记录都来自同一台电脑。

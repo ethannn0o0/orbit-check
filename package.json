@@ -21,6 +21,7 @@
     "Orbit-Check.html",
     "RESULTS.md",
     "COMMUNITY.md",
+    "CONTRIBUTING.md",
     "Start-Orbit-Check.cmd",
     "Run-Orbit-CLI.cmd",
     "test"
@@ -34,7 +35,7 @@
     "type": "git",
     "url": "git+https://github.com/ethannn0o0/orbit-check.git"
   },
-  "homepage": "https://ethannn0o0.github.io/orbit-check-registry/",
+  "homepage": "https://ethannn0o0.github.io/orbit-check/",
   "bugs": {
     "url": "https://github.com/ethannn0o0/orbit-check/issues"
   }

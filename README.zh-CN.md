@@ -1,6 +1,8 @@
 # Orbit Check 0.3.0
 
-[下载最新版](https://github.com/ethannn0o0/orbit-check/releases/latest) · [全球兼容库](https://ethannn0o0.github.io/orbit-check-registry/) · [讨论区](https://github.com/ethannn0o0/orbit-check/discussions)
+[中文官网](https://ethannn0o0.github.io/orbit-check/?lang=zh) · [下载最新版](https://github.com/ethannn0o0/orbit-check/releases/latest) · [全球兼容库](https://ethannn0o0.github.io/orbit-check-registry/) · [讨论区](https://github.com/ethannn0o0/orbit-check/discussions)
+
+[逐模型复测](https://ethannn0o0.github.io/orbit-check/?lang=zh#results)覆盖同一台 Windows 电脑的 14 个模型版本与 42 次文件编辑。v0.3.0 离线包内置首批 5 个版本，可在桌面端手动同步兼容库。欢迎用 Linux、macOS 或第二台 Windows 电脑[复测 Llama 3.1 8B](https://ethannn0o0.github.io/orbit-check/?model=llama3.1%3A8b&lang=zh#retest)，三次原始编辑均缺少目标行。
 
 [English](README.md) · [实测记录与测试协议](RESULTS.md) · [MIT 许可](LICENSE)
 

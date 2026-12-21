@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#031620" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <title>Orbit Check — OpenCode and Ollama file edit tests</title>
+    <meta
+      name="description"
+      content="Compare real local LLM file edits in OpenCode with Ollama. Inspect per-attempt evidence, repeat the test on your machine, and contribute your result."
+    />
+    <link rel="canonical" href="https://ethannn0o0.github.io/orbit-check/" />
+    <meta property="og:title" content="Orbit Check — Did your model edit the file?" />
+    <meta
+      property="og:description"
+      content="One real file. Three fresh attempts. Compare OpenCode + Ollama results and repeat the experiment locally."
+    />
+    <meta property="og:image" content="https://ethannn0o0.github.io/orbit-check/assets/share.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ethannn0o0.github.io/orbit-check/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/orbit.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="site.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#results" data-t="jump">Skip to results</a>
+    <header>
+      <div class="wrap bar">
+        <a href="./" class="brand"
+          ><img src="assets/orbit.svg" alt="" width="40" height="40" />Orbit Check</a
+        >
+        <nav id="links">
+          <a href="#results" data-t="results">Model results</a>
+          <a href="#method" data-t="method">How it works</a>
+          <a href="#community" data-t="community">Community</a>
+        </nav>
+        <div class="actions">
+          <label class="language"
+            ><img class="icon" src="assets/icons/globe.svg" alt="" /><span id="language">EN</span
+            ><img src="assets/icons/chevron-down.svg" class="icon tiny" alt="" />
+            <select id="lang" aria-label="Language / 语言 / 言語">
+              <option value="en">English</option>
+              <option value="zh">简体中文</option>
+              <option value="ja">日本語</option>
+            </select>
+          </label>
+          <a class="github btn" href="https://github.com/ethannn0o0/orbit-check" aria-label="GitHub"
+            ><img class="icon" src="assets/icons/github.svg" alt="" /><span>GitHub</span></a
+          >
+          <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">
+            <img class="icon" src="assets/icons/menu.svg" alt="" />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <img
+            class="art"
+            src="assets/observatory.webp"
+            fetchpriority="high"
+            alt=""
+            width="1536"
+            height="1024"
+          />
+          <div class="intro">
+            <a class="eyebrow" href="https://github.com/ethannn0o0/orbit-check/releases/tag/v0.3.0"
+              ><span class="spark"></span>v0.3.0<span class="slash">/</span
+              ><span data-t="open">Open source</span></a
+            >
+            <h1>
+              <span data-t="headline">Did your model</span><br /><em data-t="accent">edit the file?</em>
+            </h1>
+            <p data-t="intro">
+              Test a local model with OpenCode and Ollama. Verify tool calls and see what actually changed
+              on disk.
+            </p>
+            <div class="cta">
+              <a
+                class="btn mint"
+                href="https://github.com/ethannn0o0/orbit-check/releases/download/v0.3.0/Orbit-Check-0.3.0.zip"
+                download
+                ><img class="icon" src="assets/icons/download.svg" alt="" /><span data-t="download"
+                  >Download ZIP</span
+                ></a
+              >
+              <a class="btn" href="#results"
+                ><span data-t="explore">Explore results</span
+                ><img class="icon" src="assets/icons/arrow-down.svg" alt=""
+              /></a>
+            </div>
+            <small data-t="requires">Node.js 22.14+ · OpenCode 2.x · Ollama</small>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block" id="results">
+        <div class="section-head">
+          <div>
+            <h2 data-t="results">Model results</h2>
+            <p class="caption" id="summary">Windows 11 · RTX 5080 · OpenCode 2.6.6 · Ollama 0.40.25</p>
+          </div>
+          <div class="filters">
+            <label class="search"
+              ><img class="icon" src="assets/icons/search.svg" alt="" /><input
+                type="search"
+                id="search"
+                placeholder="Search models"
+                aria-label="Search models"
+            /></label>
+            <label class="filter"
+              ><select id="filter" aria-label="Filter results">
+                <option value="all" data-t="all">All results</option>
+                <option value="gap" data-t="gap">Tool pass, edit miss</option>
+                <option value="clean" data-t="clean">All edits passed</option>
+                <option value="fail" data-t="fail">No edits passed</option></select
+              ><img class="icon" src="assets/icons/chevron-down.svg" alt=""
+            /></label>
+          </div>
+        </div>
+        <div id="table">
+          <div class="data-grid head">
+            <span data-t="model">Model</span><span data-t="native">Native tool</span
+            ><span data-t="edits">File edits</span><span data-t="attempts">Attempt codes</span
+            ><span data-t="repeat">Retest</span>
+          </div>
+          <div id="rows"></div>
+          <button id="more" hidden></button>
+        </div>
+        <noscript
+          >Enable JavaScript for filters and local retest commands.
+          <a href="https://github.com/ethannn0o0/orbit-check/blob/main/RESULTS.md">Read all lab results</a
+          >.</noscript
+        >
+        <div class="split">
+          <p class="caption" data-t="caveat">
+            One Windows PC. These results apply to the listed builds and task.
+          </p>
+          <a class="link" href="https://ethannn0o0.github.io/orbit-check-registry/"
+            ><span data-t="registry">Full registry</span
+            ><img class="icon" src="assets/icons/arrow-up-right.svg" alt=""
+          /></a>
+        </div>
+      </section>
+      <section id="method">
+        <div class="wrap block double">
+          <div>
+            <div class="eyebrow">EDIT-01</div>
+            <h2 data-t="method">How it works</h2>
+            <p data-t="explain">
+              Ollama gets one structured tool request. Then OpenCode gets three fresh sessions to read a
+              temporary file and change a single line.
+            </p>
+            <p data-t="verify">
+              An edit passes only if both tool events complete and the file matches exactly. A recovered
+              edit counts as a pass.
+            </p>
+            <a class="link" href="https://github.com/ethannn0o0/orbit-check/blob/main/RESULTS.md"
+              ><span data-t="protocol">Read the test protocol</span
+              ><img class="icon" src="assets/icons/arrow-up-right.svg" alt=""
+            /></a>
+          </div>
+          <div class="diff">
+            <div class="file">
+              <img class="icon" alt="" src="assets/icons/file-check-2.svg" />orbit.txt
+              <span data-t="expected">Expected change</span>
+            </div>
+            <pre><code><span>  task=&lt;run-id&gt;</span><del>- status=pending</del><ins>+ status=ready</ins><span>  keep=blue</span></code></pre>
+          </div>
+        </div>
+      </section>
+      <section id="community" class="wrap block">
+        <div class="eyebrow" data-t="community">Community</div>
+        <h2 data-t="team">Can you reproduce this?</h2>
+        <p data-t="challenge">
+          Llama 3.1 8B called the tool on Windows. All three edits missed the target line. What happens on
+          Linux or Apple Silicon?
+        </p>
+        <div class="cta">
+          <a class="btn ink" href="?model=llama3.1%3A8b#retest" data-model="llama3.1:8b"
+            ><span data-t="try">Retest Llama 3.1</span
+            ><img class="icon" src="assets/icons/arrow-right.svg" alt=""
+          /></a>
+          <a
+            class="btn"
+            href="https://ethannn0o0.github.io/orbit-check-registry/#contribute"
+            data-t="submit"
+            >Contribute a report</a
+          >
+          <a class="link" href="https://github.com/ethannn0o0/orbit-check/discussions"
+            ><span data-t="discuss">Join discussions</span
+            ><img class="icon" src="assets/icons/arrow-up-right.svg" alt=""
+          /></a>
+        </div>
+        <p class="caption" data-t="privacy">
+          Local by default. GitHub submissions are public and reviewed before inclusion. All languages
+          welcome.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap bar">
+        <a href="./" class="brand"
+          ><img src="assets/orbit.svg" alt="" width="35" height="35" />Orbit Check</a
+        >
+        <a href="https://github.com/ethannn0o0/orbit-check#quick-start" data-t="docs">Setup guide</a>
+        <a href="https://github.com/ethannn0o0/orbit-check/blob/main/LICENSE">MIT</a>
+        <a href="https://github.com/ethannn0o0/orbit-check-registry" data-t="source">Data source</a>
+        <a href="https://github.com/ethannn0o0/orbit-check/blob/main/web/CREDITS.md" data-t="credits"
+          >Credits</a
+        >
+      </div>
+    </footer>
+    <dialog aria-labelledby="target"><div id="panel"></div></dialog>
+    <div role="status" id="notice"></div>
+  </body>
+</html>

@@ -1,12 +1,22 @@
 # Orbit Check
 
-[Download v0.3.0](https://github.com/ethannn0o0/orbit-check/releases/latest) · [Public compatibility registry](https://ethannn0o0.github.io/orbit-check-registry/) · [Discussions](https://github.com/ethannn0o0/orbit-check/discussions)
+[Website](https://ethannn0o0.github.io/orbit-check/) · [Download v0.3.0](https://github.com/ethannn0o0/orbit-check/releases/latest) · [Public compatibility registry](https://ethannn0o0.github.io/orbit-check-registry/) · [Discussions](https://github.com/ethannn0o0/orbit-check/discussions)
 
 [简体中文](README.zh-CN.md) · [Test protocol and pilot results](RESULTS.md) · [MIT](LICENSE)
 
 Did the local coding agent actually edit the file? Test an installed Ollama model with OpenCode 2.x. A successful EDIT-01 requires completed read and edit events **and** an exact on-disk result. A new directory, profile and session are used for every attempt.
 
 Orbit Check 0.3.0 includes a bilingual desktop workspace, a command line and an optional moderated registry. The application uses the [SQLite module bundled with Node.js](https://nodejs.org/api/sqlite.html) and has no runtime npm dependencies.
+
+## Can you reproduce a result?
+
+The [lab table](https://ethannn0o0.github.io/orbit-check/#results) has 14 builds and 42 EDIT-01 attempts on one Windows computer. The v0.3.0 download includes the first five builds. Use the desktop registry sync for later reports. We want independent retests with the same digest, especially on Linux and macOS.
+
+- [Llama 3.1 8B](https://ethannn0o0.github.io/orbit-check/?model=llama3.1%3A8b&lang=en#retest) passed the native call. All three edits changed the file without the expected target line.
+- [Mistral 7B](https://ethannn0o0.github.io/orbit-check/?model=mistral%3A7b&lang=en#retest) passed the native call and left every file unchanged.
+- [Qwen3.5 9B](https://ethannn0o0.github.io/orbit-check/?model=qwen3.5%3A9b&lang=en#retest) passed all three edits. Can you repeat that with your setup?
+
+[Retest guide and discussion format](CONTRIBUTING.md)
 
 ## Desktop workspace
 
