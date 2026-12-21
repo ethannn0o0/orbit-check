@@ -1,0 +1,35 @@
+name: Inspect Apple silicon archive
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: Expected SHA-256 of the macOS arm64 tar.gz
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    timeout-minutes: 6
+    steps:
+      - name: Check the archive, executable architecture and signature on a Mac
+        env:
+          EXPECTED: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+          url=https://github.com/ethannn0o0/orbit-check/releases/download/v0.4.0/Orbit-Check-0.4.0-darwin-arm64.tar.gz
+          curl -fsSL --retry 2 "$url" -o bundle.tar.gz
+          printf '%s  bundle.tar.gz\n' "$EXPECTED" | shasum -a 256 -c -
+          tar -xzf bundle.tar.gz
+          cd Orbit-Check
+          test -x orbit-check
+          test -x "Start Orbit Check.command"
+          test -x runtime/node
+          sh -n orbit-check
+          sh -n "Start Orbit Check.command"
+          lipo -verify_arch arm64 runtime/node
+          file runtime/node
+          codesign --verify --strict --verbose=2 runtime/node
+          echo "Archive and Apple silicon runtime verified. This check does not execute ARM code."
