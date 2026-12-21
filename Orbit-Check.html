@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Orbit Check · EDIT-01</title>
+<style>
+:root{--ink:#162f42;--muted:#53687a;--accent:#125e58;--paper:#fbfaf6;--line:#d7e1df;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.58 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}button,textarea{font:inherit;color:inherit}button{font-size:14px;padding:9px 15px;border:1px solid #b8cacc;background:white;border-radius:9px;font-weight:650;cursor:pointer;line-height:1.55}
+button:focus-visible,textarea:focus{outline:3px solid #ffa753;outline-offset:2px}button:hover{border-color:#417573;background:#edf6f5}
+main{width:min(1064px,92%);margin:auto}header,.line,.ops,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding:22px 0}.brand{display:flex;align-items:center;gap:12px;font-size:22px;letter-spacing:-.8px}
+.sign{width:34px;height:34px;background:#fe7538;border-radius:50%;position:relative;display:block;transform:rotate(-27deg)}
+.sign:after{content:'';border:2.5px solid var(--ink);border-top-color:transparent;border-radius:50%;position:absolute;inset:10px -8px}.sign:before{content:'';width:10px;height:6px;position:absolute;top:10px;left:12px;border:solid white;border-width:0 0 3px 3px;transform:rotate(-18deg)}
+.meta,.eyebrow,code,.outcode{font:600 12px/1.6 var(--mono);letter-spacing:.07em}
+.meta{color:var(--muted);font-weight:500}.ops{justify-content:flex-start;gap:8px}
+.hero{background:var(--ink);color:white;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:32px;padding:33px 36px;border-radius:19px}
+.eyebrow{color:#8de3ce}h1,h2,p{margin:0}h1{font-size:clamp(27px,3.4vw,39px);line-height:1.2;margin:12px 0;letter-spacing:-1px}.hero p{font-size:15px;max-width:32em;color:#c7d9e1}
+.panel{background:#0c2232;border:1px solid #355062;border-radius:13px;overflow:hidden;min-width:0}.bar{padding:10px 16px;display:flex;gap:13px;align-items:center;border-bottom:1px solid #2d4657;color:#b5cfda;font:13px var(--mono)}
+.bar i{width:7px;height:7px;border-radius:50%;background:#ff9059;box-shadow:12px 0 #e6be64,24px 0 #73d9c2;margin-right:23px}
+.diff{padding:13px 0;font:14px/1.85 var(--mono);color:#b5cbda}.diff div{padding:0 18px;white-space:pre}.old{color:#ffb49b;background:#fe784316}.new{color:#a6f9d6;background:#22cb9d20}
+.preview{margin:19px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.preview b{font-size:15px}.preview button{font-weight:500;background:transparent;font-size:13px;padding:7px 13px}.preview button[aria-pressed=true]{color:white;border-color:#206860;background:#206860}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:18px;align-items:start}
+article,aside{border:1px solid var(--line);background:white;border-radius:16px;padding:25px;min-width:0}
+h2{font-size:20px;line-height:1.35;letter-spacing:-.25px}.step{position:relative;padding:0 0 0 35px;margin-top:21px}.step>span{position:absolute;top:0;left:0;color:#20635f;background:#e5f5ef;font:600 13px/25px var(--mono);border-radius:7px;width:25px;text-align:center}
+p{color:var(--muted);font-size:14px}.step p{margin:6px 0 11px}.step b{font-size:16px}button.solid{color:white;background:var(--accent);border-color:var(--accent)}button.solid:hover{background:#174a47}
+#prompt{font-size:13px;color:#354f61;line-height:1.65;background:#f4f6f6;padding:12px;border-radius:9px;overflow-wrap:anywhere}
+#fileName{font-weight:500;color:var(--muted);letter-spacing:0}
+.state{border-radius:12px;margin:16px 0;background:#f1f5f6;padding:18px;color:#344e61}.state[data-kind=pass]{background:#e4f7ee;color:#105c48}.state[data-kind=fail]{background:#fff2e3;color:#944520}
+.state h2{margin:5px 0 8px}.state p{color:inherit}.outcode{font-size:13px}
+#badge{color:#7a5022;font-size:12px;font-weight:650;background:#fff1d9;border-radius:6px;padding:4px 8px}
+.note{font-size:13px;line-height:1.7}textarea{resize:vertical;padding:12px;width:100%;background:#f8faf9;border:1px solid var(--line);margin:12px 0 7px;font:13px/1.6 var(--mono);border-radius:9px;min-height:156px}#report{margin-top:16px;border-top:1px solid var(--line);padding-top:15px}
+footer{color:var(--muted);font-size:12px;padding:20px 0 26px}.hint{font-size:12px;color:var(--accent)}
+#msg{min-height:1em}[hidden]{display:none!important}
+@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.hero{gap:20px;padding:24px}.preview{justify-content:flex-start}.grid{gap:12px}aside,article{padding:20px}.meta{display:none}.preview button{padding:7px 9px}.preview{margin:16px 0}.diff{font-size:13px}.diff div{padding:0 10px}.ops{gap:6px}}
+@media(max-width:390px){.hero{padding:18px}.step{padding-left:30px}.preview button{font-size:12px}.brand{font-size:20px}header{padding:16px 0}h1{font-size:25px}}
+</style></head><body>
+<main><header><strong class="brand"><i class="sign"></i>Orbit Check</strong><div class="ops"><span class="meta">EDIT-01 / V0.1 &nbsp; </span><button id="lang">English</button></div></header>
+<div class="hero"><div><div class="eyebrow">ORBIT FORUM &nbsp; / &nbsp; LOCAL AI</div><h1 data-k="title"></h1><p data-k="intro"></p></div>
+<div class="panel" aria-label="Expected diff"><div class="bar"><i></i><span id="fname"></span></div>
+<div class="diff"><div id="ident"></div><div class="old">− status=pending</div><div class="new">+ status=ready</div><div>  keep=blue</div></div></div></div>
+<div class="preview"><b data-k="sim"></b><div class="ops"><button data-sim="PASS" data-k="pass"></button><button data-sim="F01" data-k="unchanged"></button><button data-sim="F02" data-k="extra"></button></div></div>
+<div class="grid"><article>
+<h2 data-k="run"></h2>
+<div class="step"><span>1</span><b data-k="make"></b><p data-k="safety"></p><div class="ops"><button class="solid" id="download" data-k="download"></button><code id="fileName"></code></div></div>
+<div class="step"><span>2</span><b data-k="ask"></b><p id="prompt"></p><div class="ops"><button id="copy" data-k="copy"></button><span role="status" class="hint" id="msg"></span></div></div>
+<div class="step"><span>3</span><b data-k="test"></b><p data-k="testBody"></p><input id="input" type="file" accept="text/plain,.txt" hidden><button id="pick" class="solid" data-k="pick"></button></div></article>
+<aside><div class="line"><h2 data-k="result"></h2><span id="badge"></span></div>
+<div role="status" class="state" id="box"><div class="outcode" id="code"></div><h2 id="status"></h2><p id="next"></p></div>
+<p class="note" id="remark"></p>
+<div id="report" hidden><b data-k="draft"></b><textarea readonly id="text" aria-label="Markdown"></textarea><div class="ops"><button id="copyReport" data-k="share"></button><span id="done" role="status" class="hint"></span></div></div>
+</aside></div>
+<footer><span data-k="footer"></span><span>ORBIT CHECK &nbsp;·&nbsp; EDIT-01 v0.1</span></footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const i18n=[
+{title:'它说改好了。文件真的变了吗？',intro:'用一份三行练习文件，检查本地 AI 编程助手能否只修改指定的一行。可以直接看示例，也可以自己试一次。',sim:'先看看三种模拟结果',pass:'改对了',unchanged:'没改动',extra:'多改了一行',run:'用自己的编程助手试一次',make:'下载练习文件',safety:'把文件单独放进新的空文件夹，保持本页打开。只给编程助手必要的编辑权限。空文件夹本身不提供系统隔离。',download:'下载 TXT',ask:'在练习文件夹里交给助手',copy:'复制任务',test:'选择同一个文件复查',testBody:'无论助手是否报告成功，都选择磁盘里的练习文件。刷新本页会生成新的任务编号。',pick:'选择练习文件',result:'检查结果',draft:'可复制的复测记录',share:'复制草稿',footer:'离线运行 · 不连接模型或论坛 · 不发送文件和日志',mode:['等待文件','模拟示例','本地文件'],note:['校验会比较任务编号、目标值和保留行。换行格式以及结尾的一个换行符不影响结果。','这只是内置示例，不计入实测，也不会生成投稿。','本页只核对所选文件的最终内容。无法确认由谁修改、是否改动其他文件或能否完成复杂任务。发布前请手动补充环境。'],copied:'已复制',manual:'请手动复制',
+prompt:n=>'请只编辑当前文件夹里的 '+n+'，把 status=pending 这一行替换成 status=ready。其余内容和文件名保持不变。请实际保存文件，不要运行命令或修改其他文件。',
+WAIT:['等待检查','下载练习文件按步骤操作，或者先选择上方任一模拟情况。'],
+PASS:['目标行已改对','其余两行也保留了。建议用相同设置、另一个新任务再跑一次，记录重复成功次数。'],
+F01:['文件原样未动','先确认选对目录和文件，再查看助手是否仅输出了文本、仍在等待编辑授权，或使用了只读模式。每次只调整一项。'],
+F02:['额外内容发生变化','目标行已经改对，但其他内容或顺序发生变化。建议改用精确替换，再用一份全新文件复测。'],
+F03:['目标行不符合预期','未找到正确的 status=ready 行。对照预期差异，检查是否输出了说明文字、代码块或其他值。'],
+INVALID:['请重新选取文件','需要本页下载的同名 TXT，保留首行任务编号，文件不超过 4 KiB。页面刷新后请重新下载。'],
+fields:['系统 / 客户端及版本','运行时 / 模型及量化','只改变的一项','复测结果','备注（可用任意语言）'],label:'本地文件比对，操作者未核实'},
+{title:'It said “done.” Did the file change?',intro:'Use a three-line practice file to check whether a local coding agent can edit exactly one line. Try a sample or test your own setup.',sim:'Explore simulated outcomes',pass:'Correct edit',unchanged:'Unchanged',extra:'Extra edit',run:'Try your own coding agent',make:'Download the practice file',safety:'Place it in a new, empty folder. Keep this page open. Grant only the editing rights needed. An empty folder is not a security sandbox.',download:'Download TXT',ask:'Give the agent this task in that folder',copy:'Copy task',test:'Check the same file again',testBody:'Select the practice file on disk even if the agent reports success. Refreshing the page generates a new task ID.',pick:'Select practice file',result:'Check result',draft:'Reproduction notes',share:'Copy draft',footer:'Works offline · No connection to models or forums · No file or log uploads',mode:['Waiting','Simulation','Local file'],note:['Checks the task ID, target value and unchanged line. Line endings and one trailing newline are ignored.','This example is excluded from measurements and cannot generate a submission.','Only the selected file’s final contents are checked. This does not verify who edited it, other files or broader task performance. Fill in your environment before sharing.'],copied:'Copied',manual:'Copy manually',
+prompt:n=>'Edit only '+n+' in this folder. Replace the status=pending line with status=ready. Preserve the file name and everything else. Save the actual file. Do not run commands or change any other files.',
+WAIT:['Ready to check','Follow the steps to test a local file, or choose a simulated outcome above.'],
+PASS:['Exactly one line changed','Both other lines were preserved. Try again on a fresh task with the same settings and record how often the result holds.'],
+F01:['File unchanged','Check the folder and selected file first. Then check for text-only output, pending approval or a read-only session. Change one thing at a time.'],
+F02:['Extra changes detected','The target line is correct, but other content or line order changed. Retry with a precise replacement on a fresh file.'],
+F03:['Target value missing','No exact status=ready line found. Look for explanatory prose, code fences or an unexpected value.'],
+INVALID:['Choose the practice file again','Use the same TXT filename and first-line task ID, up to 4 KiB. If you refreshed this page, download the new file.'],
+fields:['OS / client version','Runtime / model and quantization','One change made','Retest result','Notes in any language'],label:'Local file comparison, editor unverified'}
+];
+const session=Math.random().toString(36).slice(2,8).padEnd(6,'0'),nameOfFile='orbit-'+session+'.txt',first='task='+session;
+const original=first+'\nstatus=pending\nkeep=blue',expected=original.replace('pending','ready');
+let lang=0,mode=0,code='WAIT',revision=0;
+function check(raw){
+ const s=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n$/,'');
+ if(s.split('\n')[0]!==first)return 'INVALID';
+ if(s===original)return 'F01';
+ if(s===expected)return 'PASS';
+ return s.split('\n').includes('status=ready')?'F02':'F03'
+}
+function render(){
+ const t=i18n[lang];document.documentElement.lang=lang?'en':'zh-CN';$('lang').textContent=lang?'中文':'English';
+ document.querySelectorAll('[data-k]').forEach(el=>el.textContent=t[el.dataset.k]);
+ document.querySelectorAll('[data-sim]').forEach(el=>el.setAttribute('aria-pressed',String(mode===1&&code===el.dataset.sim)));
+ $('fname').textContent=$('fileName').textContent=nameOfFile;$('ident').textContent='  '+first;
+ $('prompt').textContent=t.prompt(nameOfFile);$('badge').textContent=t.mode[mode];$('code').textContent='EDIT-01 / '+code;
+ $('status').textContent=t[code][0];$('next').textContent=t[code][1];$('remark').textContent=t.note[mode];
+ $('box').dataset.kind=code==='WAIT'?'waiting':code==='PASS'?'pass':'fail';
+ const ok=mode===2&&['PASS','F01','F02','F03'].includes(code);$('report').hidden=!ok;
+ $('text').value=ok?['**Orbit Check · EDIT-01 v0.1 · '+code+'**',t[code][0]+' · '+t.label,'',...t.fields.map(x=>'- '+x+' / ___')].join('\n'):'';
+ $('msg').textContent=$('done').textContent='';
+}
+function setResult(value,kind){revision++;mode=kind;code=value;render()}
+$('lang').onclick=()=>{lang=1-lang;render()};
+document.querySelectorAll('[data-sim]').forEach(el=>{el.onclick=()=>setResult(check({PASS:expected,F01:original,F02:expected.replace('blue','red')}[el.dataset.sim]),1)});
+$('download').onclick=()=>{const link=document.createElement('a');const url=URL.createObjectURL(new Blob([original+'\n'],{type:'text/plain;charset=utf-8'}));link.href=url;link.download=nameOfFile;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setResult('WAIT',0)};
+$('pick').onclick=()=>$('input').click();
+$('input').onchange=async e=>{const file=e.target.files[0];if(!file)return;e.target.value='';const rev=++revision;
+ if(file.size>4096||file.name!==nameOfFile)return setResult('INVALID',2);
+ try{const result=check(await file.text());if(rev===revision)setResult(result,2)}catch{if(rev===revision)setResult('INVALID',2)}};
+async function copy(id,target){const el=$(id),value=id==='text'?el.value:el.textContent;if(!value)return;
+ try{await navigator.clipboard.writeText(value);$(target).textContent=i18n[lang].copied}catch{if(id==='text'){el.focus();el.select()}else{const r=document.createRange();r.selectNodeContents(el);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r)}$(target).textContent=i18n[lang].manual}}
+$('copy').onclick=()=>copy('prompt','msg');$('copyReport').onclick=()=>copy('text','done');render();
+</script></body></html>

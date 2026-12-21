@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Submit an EDIT-01 report
+    url: https://ethannn0o0.github.io/orbit-check-registry/
+    about: Use Contribute to check a single report and open a public submission.
+  - name: Ask a question or compare results
+    url: https://github.com/ethannn0o0/orbit-check/discussions
+    about: Share a report link, versions and the condition you changed. Any language is welcome.

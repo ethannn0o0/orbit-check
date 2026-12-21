@@ -1,0 +1,76 @@
+# Orbit Check 0.3.0
+
+[下载最新版](https://github.com/ethannn0o0/orbit-check/releases/latest) · [全球兼容库](https://ethannn0o0.github.io/orbit-check-registry/) · [讨论区](https://github.com/ethannn0o0/orbit-check/discussions)
+
+[English](README.md) · [实测记录与测试协议](RESULTS.md) · [MIT 许可](LICENSE)
+
+它能检查 Ollama 的结构化工具调用，并让 OpenCode 在临时目录里实际修改一份三行文件。只有成功读取、成功编辑、文件内容正确三项同时满足，文件测试才通过。
+
+## 打开图形工作台
+
+需要 Node.js 22.14 或更新的稳定版本。Windows 双击 `Start-Orbit-Check.cmd`。其他平台可在源码目录执行 `npm start`。无需安装 npm 依赖。用左下角的电源按钮退出。关闭页面后启动器也会在空闲约三分钟时退出。仅监听本机回环端口。
+
+1. **全球兼容库**内置 5 个模型在同一台开发机上的 15 轮实测。按模型、显卡、版本、错误码、记录编号或 `#主题编号` 搜索。勾选 2 至 3 份报告并排比较。绿色表示直接通过，黄色表示出错后恢复，红色表示未通过。详情按相同标签和摘要前缀汇总，支持分环境查看。
+2. **本机检测**按已有编辑成绩和显存余量对本地模型排序。选择 1、3 或 5 轮。显存提示来自模型文件大小与首块可识别的 NVIDIA 显卡，上下文和其他资源还需要空间。检测历史只列出本工作台写入的实测。
+3. **论坛联动**可搜索讨论、粘贴主题链接或编号、复制中英文草稿。默认连接 GitHub Discussions，也可用 `--forum https://talk.example.org` 指定自己的 Discourse。不代发。勾选附带 JSON 后，其他人可直接把整段 Markdown 粘贴到「数据同步」导入并复测。硬件字段默认不分享。
+4. **数据同步**支持预览后导入旧版 `report.json` 和批量数据包，去重后保存在本机。点击「同步已审核数据」可主动拉取公共数据。初始 5 份报告均为单机实测。启动时加 `--offline` 可以关闭同步和链接导入。
+
+## 贡献自己的真实结果
+
+用图形工作台完成测试后，进入「数据同步」预览投稿。也可在[公共数据库](https://ethannn0o0.github.io/orbit-check-registry/)点击「贡献实测」，选择单份 JSON。先核对模型标签、版本、时间和可选硬件信息。确认是自己的结果并同意按 MIT 许可分享后，复制到 GitHub 议题，由本人确认提交。**议题和 GitHub 署名在提交时即公开。** 维护者审核后才收录进正式数据库。
+
+可以在「导入」粘贴[示例报告地址](https://ethannn0o0.github.io/orbit-check-registry/r/ac3ad349f7cce796e3bc9eb5/)，预览后导入并复测。草稿附上已收录报告的永久链接。论坛话题发布后，粘贴讨论地址即可关联相同测试环境。
+
+数据库默认在 `%USERPROFILE%\.orbit-check\desktop.sqlite`。使用 `node bin/desktop.mjs --open --lang zh --db my-tests.sqlite --empty` 可打开单独的空白库。`--empty` 仅跳过内置数据导入，已有数据会保留。参见 [社区数据库和论坛联动](COMMUNITY.md)。
+
+## Windows 便携版
+
+如果源码目录旁有可信的 `.orbit-lab`，图形启动器会在列出模型和实际检测时临时启动独立的 Ollama。结束后关闭该服务。没有该目录时会连接自己安装的本机 Ollama。保留的 `Run-Orbit-CLI.cmd` 使用便携环境单独测试一次 Qwen3.5 4B。
+
+使用便携命令行后，在 `reports` 里打开时间最新的目录。用浏览器打开 `index.html` 看结果，`report.json` 可供程序读取，`reply.md` 是按当前语言生成的回帖草稿。不会自动发帖。运行时、模型和个人配置均不在源码包内。
+
+更换便携版模型时，在源码目录执行以下命令。
+
+```powershell
+node bin/portable.mjs "..\.orbit-lab" "qwen2.5-coder:1.5b"
+```
+
+便携运行目录需有 `runtime/ollama.exe` 及官方配套库、`oc/opencode.exe` 和已有模型的 `models/`。请勿分享该目录，其中包含运行时创建的本地身份文件。
+
+## 使用自己安装的运行环境
+
+需要 Node.js 22.14 以上、已运行的本机 [Ollama](https://docs.ollama.com/windows) 与原生 [OpenCode 2.x](https://github.com/anomalyco/opencode/releases)。当前实测环境为 Windows x64、Node 26.13.1、Ollama 0.40.25、OpenCode 2.6.6。未验证其他系统。请先用 `opencode --version` 核对版本，1.x 的配置和权限格式不同。
+
+在解压后的源码目录里直接运行，无需安装 npm 依赖。
+
+```powershell
+node bin/orbit-check.mjs list --lang zh
+node bin/orbit-check.mjs doctor -m qwen3.5:4b --lang zh
+node bin/orbit-check.mjs run -m qwen3.5:4b --repeat 3 --lang zh --out first-run
+```
+
+- `list` 列出本地模型。用实际标签替换示例。工具不自动下载模型。
+- `doctor` 只查模型元数据和临时 OpenCode 列表，不请求生成。列表来自专用配置，不能据此判断你平时用的客户端配置是否正常。
+- `run` 先做一次 Ollama 原生工具调用，再按次数执行真正的 OpenCode 文件编辑。两条调用路径不同，结果分开给出。
+- `--opencode "D:\tools\opencode.exe"` 指定已信任的原生程序。`--port 19287` 切换本机端口，默认 11434。不读取 OLLAMA_HOST，不支持远程地址。
+- `--repeat` 允许 1 至 10 次。`--timeout` 设置单次推理超时，默认 180 秒，最高 900 秒。超时会提前停止。
+- `--json` 在终端输出 JSON。`--out` 写入全新目录，父目录需存在，已有结果不会被覆盖。未指定时只输出到终端。
+- 退出码 0 表示全部通过，1 表示至少一个环节失败，2 表示参数或程序错误，130 表示收到终止请求。
+
+## 怎样读结果
+
+| 代码 | 含义与下一步 |
+| --- | --- |
+| PASS | 对应环节通过。文件实测通过时，磁盘内容和成功工具事件均已核对 |
+| RECOVERED | 工具出现过报错，最后改对。保留这份结果，换全新会话再测 |
+| OLL_IO / MISSING | 检查本地服务、端口与模型名 |
+| OC_VERSION / OC_CONFIG / OC_LIST | 检查原生客户端版本、系统托管策略以及独立配置能否生效 |
+| NO_TOOLS / TOOL_TEXT / TOOL_ARGS | 模型没有声明工具支持、未返回结构化调用，或函数与参数不符 |
+| F01 / F02 / F03 | 文件未变、发生额外改动，或目标值不符 |
+| OC_EVENTS | 缺少成功读取或编辑的证据，不能仅凭文件内容判定通过 |
+
+原生请求与文件编辑使用同一本地模型。每次编辑启动新的 OpenCode 独立会话，仅允许对练习文件读取与编辑。调用不使用个人代码仓库。客户端将上下文上限设为 65,536，便携启动器也为自有服务指定相同值。标准 CLI 不改变外部 Ollama 的运行参数。
+
+临时配置与工具权限无法替代操作系统级隔离。只使用可信依赖和模型，在独立开发机上测试。由管理员部署的全局策略和外部程序自身的联网行为不在本工具控制范围。测试会使用硬件资源，并可能影响已有推理服务的模型缓存。不要在承载业务的主机上试跑。
+
+报告不保存原始模型输出、日志、机器名、凭据、个人路径或项目内容。报告会列出模型标签、摘要前缀、量化、系统平台、时间戳和版本。分享前请检查自定义模型名。另附的 [浏览器手动版](Orbit-Check.html) 可不安装依赖就尝试文件校验，模拟结果不会生成 CLI 实测记录。

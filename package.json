@@ -1,0 +1,41 @@
+{
+  "name": "orbit-check-local",
+  "version": "0.3.0",
+  "description": "Verify OpenCode file edits with Ollama, compare local and community results, and share reproducible reports on Discourse.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "bin": {
+    "orbit-check": "bin/orbit-check.mjs",
+    "orbit-check-ui": "bin/desktop.mjs",
+    "orbit-check-registry": "bin/registry.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "ui",
+    "data/reference.json",
+    "README.zh-CN.md",
+    "Orbit-Check.html",
+    "RESULTS.md",
+    "COMMUNITY.md",
+    "Start-Orbit-Check.cmd",
+    "Run-Orbit-CLI.cmd",
+    "test"
+  ],
+  "scripts": {
+    "start": "node bin/desktop.mjs --open --idle 180",
+    "test": "node --test",
+    "check": "node bin/orbit-check.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ethannn0o0/orbit-check.git"
+  },
+  "homepage": "https://ethannn0o0.github.io/orbit-check-registry/",
+  "bugs": {
+    "url": "https://github.com/ethannn0o0/orbit-check/issues"
+  }
+}
