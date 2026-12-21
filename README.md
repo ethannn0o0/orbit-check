@@ -1,16 +1,16 @@
 # Orbit Check
 
-[Website](https://ethannn0o0.github.io/orbit-check/) · [Download v0.3.0](https://github.com/ethannn0o0/orbit-check/releases/latest) · [Public compatibility registry](https://ethannn0o0.github.io/orbit-check-registry/) · [Discussions](https://github.com/ethannn0o0/orbit-check/discussions)
+[Website](https://ethannn0o0.github.io/orbit-check/) · [Download v0.4.0](https://github.com/ethannn0o0/orbit-check/releases/latest) · [Public compatibility registry](https://ethannn0o0.github.io/orbit-check-registry/) · [Discussions](https://github.com/ethannn0o0/orbit-check/discussions)
 
 [简体中文](README.zh-CN.md) · [Test protocol and pilot results](RESULTS.md) · [MIT](LICENSE)
 
 Did the local coding agent actually edit the file? Test an installed Ollama model with OpenCode 2.x. A successful EDIT-01 requires completed read and edit events **and** an exact on-disk result. A new directory, profile and session are used for every attempt.
 
-Orbit Check 0.3.0 includes a bilingual desktop workspace, a command line and an optional moderated registry. The application uses the [SQLite module bundled with Node.js](https://nodejs.org/api/sqlite.html) and has no runtime npm dependencies.
+Orbit Check 0.4.0 includes a bilingual desktop workspace, a command line and an optional moderated registry. The application uses the [SQLite module bundled with Node.js](https://nodejs.org/api/sqlite.html) and has no runtime npm dependencies.
 
 ## Can you reproduce a result?
 
-The [lab table](https://ethannn0o0.github.io/orbit-check/#results) has 14 builds and 42 EDIT-01 attempts on one Windows computer. The v0.3.0 download includes the first five builds. Use the desktop registry sync for later reports. We want independent retests with the same digest, especially on Linux and macOS.
+The [lab table](https://ethannn0o0.github.io/orbit-check/#results) has 14 builds and 42 EDIT-01 attempts on one Windows computer. All 14 baselines are bundled. Use the desktop registry sync for new community reports. We want independent retests with the same digest, especially on Linux and macOS.
 
 - [Llama 3.1 8B](https://ethannn0o0.github.io/orbit-check/?model=llama3.1%3A8b&lang=en#retest) passed the native call. All three edits changed the file without the expected target line.
 - [Mistral 7B](https://ethannn0o0.github.io/orbit-check/?model=mistral%3A7b&lang=en#retest) passed the native call and left every file unchanged.
@@ -18,7 +18,18 @@ The [lab table](https://ethannn0o0.github.io/orbit-check/#results) has 14 builds
 
 [Retest guide and discussion format](CONTRIBUTING.md)
 
-## Desktop workspace
+## Install the desktop workspace
+
+Open the [download page](https://ethannn0o0.github.io/orbit-check/#download) or [v0.4.0 release](https://github.com/ethannn0o0/orbit-check/releases/tag/v0.4.0). The six portable archives include a [Node.js 24.24.0 runtime](https://nodejs.org/dist/v24.24.0/) and the upstream license. No administrator access, global Node installation or npm dependencies are required. Desktop languages are English and Simplified Chinese. These are community packages without an Orbit Check code signature or Apple notarization. Keep operating system safeguards enabled.
+
+- **Windows x64 / ARM64** — Extract the entire matching ZIP. Open `Start Orbit Check.cmd`. Leave the console open. PowerShell users can run `.\orbit-check.cmd list` in the extracted folder.
+- **macOS Apple silicon / Intel and Linux x64 / ARM64** — Download the release's `install.sh` into an empty folder, inspect it and verify its hash against the release. Run `sh install.sh --start` there. It selects the matching archive, verifies its pinned SHA-256, tests the runtime and installs under `~/.local/share/orbit-check`. Open it later with `"$HOME/.local/bin/orbit-check"`. No edits to your shell profile. Use Linux with glibc, not musl.
+- **Portable or offline** — Extract the matching tar.gz and run `./orbit-check` in `Orbit-Check`. To install offline, run `sh install.sh --archive ./NAME.tar.gz` with the actual filename. Use `sh install.sh --uninstall` to remove the managed install. For a portable copy, remove its extracted folder. History is separate in `~/.orbit-check/desktop.sqlite`.
+- **First run** — Browse all 14 reports immediately. Select **Try 3 edits** or **Run check** to inspect Ollama, OpenCode 2.x and your local model list. Make sure you trust the installed executables. Live inference requires both programs and a model. The workspace never downloads models. If the browser cannot open, use the printed loopback address on the same computer.
+
+For CLI examples below, replace `node bin/orbit-check.mjs` with `.\orbit-check.cmd` in a Windows archive, `./orbit-check` in a Unix archive, or `"$HOME/.local/bin/orbit-check"` after installation.
+
+## Desktop workspace from source
 
 Use a current stable Node.js release (22.14 or newer). Double-click `Start-Orbit-Check.cmd` on Windows or run `npm start` from the source directory. The application opens a loopback-only web UI. Browsing the bundled results works without Ollama, OpenCode or a forum account.
 
@@ -27,11 +38,11 @@ Use a current stable Node.js release (22.14 or newer). Double-click `Start-Orbit
 - Copy a discussion draft, optionally embed importable JSON, and link an existing Discourse topic. Data exchange previews compatible reports before importing. Review submissions to a configured registry explicitly. Hardware is omitted by default.
 - Results live in `~/.orbit-check/desktop.sqlite`. Use `node bin/desktop.mjs --open --db my-tests.sqlite --empty --lang en` to skip seeding another database. Exit from the sidebar. The standard launcher stops after about three idle minutes without a connected page.
 
-The five bundled builds and 15 file trials come from one Windows computer. The official registry is available on demand. The app does not automatically upload or synchronize results. Use `--offline` to disable network sync and permalink imports, or `--registry https://your-registry.example.org` to use your own service.
+The 14 bundled builds and 42 file trials come from one Windows computer. The official registry is available on demand. The app does not automatically upload or synchronize results. Use `--offline` to disable network sync and permalink imports, or `--registry https://your-registry.example.org` to use your own service.
 
 ## Contribute your first run
 
-1. Download the release ZIP and extract it. Run the desktop or CLI on your own development machine with an installed Ollama model and OpenCode 2.x. Keep failures and partial results.
+1. Download and open the package for your platform. Run the desktop or CLI on your own development machine with an installed Ollama model and OpenCode 2.x. Keep failures and partial results.
 2. Choose **Data exchange → Review submission**, or open [Contribute on the registry](https://ethannn0o0.github.io/orbit-check-registry/) with one exported JSON. Review tags, UTC time, versions, timings and optional hardware. If this is your own measurement and you agree to the MIT license, copy the submission.
 3. Paste it into a GitHub issue in the [data repository](https://github.com/ethannn0o0/orbit-check-registry/issues). The issue and your GitHub identity are public immediately. Registry inclusion requires a separate review.
 4. Share the permanent record link in [Discussions](https://github.com/ethannn0o0/orbit-check/discussions). Paste a record URL into Import to preview and retest another person's build. Link a discussion number back to matching reports. Discourse communities can use `--forum https://talk.example.org`.

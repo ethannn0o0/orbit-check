@@ -383,6 +383,16 @@ function layout() {
 
 const getRow = (id) => state.rows.find((r) => r.id === id);
 const setArea = (s) => ($('#area').innerHTML = s);
+function challenge() {
+  const baseline = getRow('808099d719ff8bfb2362da2e');
+  if (!baseline || state.forum !== project) return '';
+  return `<div class="invite panel">
+    <div class="inviteMark">${icon('forum')}</div>
+    <div class="inviteText"><strong>${t('首轮社区复测', 'Community retest')} · Llama 3.1 8B</strong>
+      <p>${t('Windows 上原生调用通过，三次编辑都缺少目标行。你的设备呢？', 'Native tools passed on Windows. All three edits missed the target line. What happens on your machine?')}</p></div>
+    <div class="row wrap">${link(project + '/discussions',t('加入讨论','Discuss'),'forum')}${btn('retest:' + baseline.id,t('复测三轮','Try 3 edits'),'run','btn primary')}</div>
+  </div>`;
+}
 function library() {
   const all = state.rows,
     hist = page === 'history',
@@ -416,6 +426,7 @@ function library() {
  ${stat('models', t('收录模型', 'Models'), models, t('按模型标签去重', 'Distinct tags'))}
  ${stat('cube', t('编辑实测', 'Edit trials'), ed.length, all.length + t(' 份检测报告', ' reports'))}
  ${stat('chart', t('编辑通过率', 'Edit pass rate'), ed.length ? ((100 * pass) / ed.length).toFixed(1) + '%' : '—', pass + ' / ' + ed.length + t(' 轮通过', ' passed'))}</div></div>`) +
+      (hist ? '' : challenge()) +
       `<div class="panel"><div class="tools"><div class="finder">${icon('search')}<input id="search" type="search" placeholder="${t('搜索模型、显卡、版本、错误码或编号', 'Model, GPU, version, code or ID')}" aria-label="${t('搜索', 'Search')}" value="${esc(query)}"></div>
  <select id="status" aria-label="${t('状态', 'Status')}">${opt('', t('全部状态', 'Any status'), status)}${['ok', 'mixed', 'fail', 'na'].map((k) => opt(k, stateName(k), status)).join('')}</select>
  ${hist ? '' : `<select id="source" aria-label="${t('来源', 'Source')}">${opt('', t('全部来源', 'All sources'), source)}${['lab', 'local', 'community', 'import'].map((s) => opt(s, srcName(s), source)).join('')}</select>`}
@@ -652,6 +663,26 @@ function compare() {
   );
 }
 
+function readiness(models) {
+  if (modelLoading || !inventory) return '';
+  const client = inventory.client || {};
+  const item = (ok, title, value) => '<div class="setupItem ' + (ok?'ready':'pending') + '"><span></span><div><small>' + title + '</small><strong>' + esc(value) + '</strong></div></div>';
+  const missing = t('未找到','Not found');
+  const count = models.length;
+  const oll = !!inventory.version;
+  const oc = !!client.version;
+  return `<div class="panel setup">
+    <div class="setupList">${item(oll, 'Ollama', inventory.version || t('未连接','Not connected'))}
+    ${item(oc, 'OpenCode', client.version || (client.error === 'OC_VERSION' ? t('需要 2.x','Requires 2.x') : client.error === 'OC_MISSING' ? missing : t('检查失败','Check failed')))}
+    ${item(count,t('本地模型','Local models'),oll ? count : '—')}</div>
+    ${oll && oc && count ? '' : '<div class="helpSteps">' +
+      (!oll ? '<p>'+ t('打开本机 Ollama 应用或运行 ollama serve，随后刷新。','Start your local Ollama app or run ollama serve, then refresh.') + ' <a target="_blank" rel="noreferrer" href="https://ollama.com/download">Ollama ↗</a></p>' : '') +
+      (!oc ? '<p>'+ t('安装原生 OpenCode 2.x，把程序加入 PATH 后重启工作台。','Install native OpenCode 2.x, add it to PATH and reopen the workspace.')+' <a target="_blank" rel="noreferrer" href="https://github.com/anomalyco/opencode/releases">OpenCode ↗</a></p>' : '') +
+      (oll && !count ? '<p>'+ t('请先安装一个本地模型，核对许可和磁盘空间，再点刷新。','Install a local model after checking its license and size, then refresh.')+' <a target="_blank" rel="noreferrer" href="https://ollama.com/library">Ollama Library ↗</a></p>':'') +
+      '</div>'}
+    <button class="btn" data-act="models" ${job?.running?'disabled':''}>${icon('sync')}${t('重新检查','Check again')}</button>
+  </div>`;
+}
 function runPage() {
   const busy = job?.running;
   const models = (inventory?.models || [])
@@ -684,6 +715,7 @@ function runPage() {
       t('使用实际工具调用和独立的三行练习文件。', 'Real tool calls and an isolated three-line file.'),
     ) +
       `
+ ${readiness(models)}
  <div class="runGrid"><section class="stack">
  <div class="panel pad stack"><div class="between"><h2>${t('选择本地模型', 'Local models')}</h2>${btn('models', t('刷新', 'Refresh'), 'sync', 'icon', busy || modelLoading ? 'disabled' : '')}</div>
  <p class="sub">${esc(gpuName(state.device) || 'CPU')} · ${mem(state.device)}</p>
@@ -696,16 +728,16 @@ function runPage() {
      : models.length
        ? `
  <select id="model" aria-label="${t('选择模型', 'Select model')}" ${busy ? 'disabled' : ''}>${opt('', t('选择已安装的模型', 'Select an installed model'), selectedModel ? choice : '')}${models.map((m) => opt(m.name, m.name + ' · ' + (m.bytes / 1073741824).toFixed(1) + ' GB', choice)).join('')}</select>
- ${selectedModel ? `<div class="callout ${selectedModel.fit === false ? 'warn' : ''}">${selectedModel.total ? t('相同模型摘要的编辑实测 ', 'Same build, edits passed ') + selectedModel.passed + '/' + selectedModel.total : t('该模型版本待验证。', 'This build is untested.')}<br>${selectedModel.fit === false ? t('文件超过显存的 75%，留意上下文带来的额外开销。', 'Weights exceed 75% of VRAM. Context needs extra memory.') : t('按实测和显存余量排序。文件大小仅作估算。', 'Ranked by trials and VRAM headroom. Size is only an estimate.')}</div>` : '<p>' + t('本机未安装所选模型。', 'Selected model is not installed.') + '</p>'}`
-       : `<div class="callout warn">${loadError ? t('无法读取本机服务，请检查 Ollama。', 'Cannot reach the local service. Check Ollama.') : t('未发现已安装的本地模型。', 'No installed local models found.')}</div>`
+ ${selectedModel ? `<div class="callout ${selectedModel.fit === false ? 'warn' : ''}">${selectedModel.total ? t('相同模型摘要的编辑实测 ', 'Same build, edits passed ') + selectedModel.passed + '/' + selectedModel.total : t('该模型版本待验证。', 'This build is untested.')}<br>${selectedModel.fit === false ? t('文件超过显存的 75%，留意上下文带来的额外开销。', 'Weights exceed 75% of VRAM. Context needs extra memory.') : t('按实测和显存余量排序。文件大小仅作估算。', 'Ranked by trials and VRAM headroom. Size is only an estimate.')}</div>` : '<p>' + esc(choice) + ' · ' + t('未安装，或请选择其他本地模型。', 'Missing. You can choose another installed model.') + '</p>'}`
+       : `<div class="callout warn">${loadError || inventory?.error ? t('无法读取本机服务，请检查 Ollama。', 'Cannot reach the local service. Check Ollama.') : t('未发现已安装的本地模型。', 'No installed local models found.')}</div>`
  }
  <h3>${t('独立编辑轮数', 'Edit trials')}</h3><div class="choice">${[1, 3, 5].map((n) => btn('times:' + n, n + t(' 轮', n === 1 ? ' trial' : ' trials'), '', times === n ? 'active' : 'plain', busy ? 'disabled' : '')).join('')}</div>
- ${busy ? btn('stop', t('停止检测', 'Stop check'), 'cross', 'btn danger') : btn('start', t('开始检测', 'Start test'), 'run', 'btn big primary', !selectedModel || modelLoading ? 'disabled' : '')}
+ ${busy ? btn('stop', t('停止检测', 'Stop check'), 'cross', 'btn danger') : btn('start', t('开始检测', 'Start test'), 'run', 'btn big primary', !selectedModel || !inventory?.client?.version || modelLoading ? 'disabled' : '')}
  <small>${state.portable ? t('结束时自动关闭独立 Ollama。', 'Private Ollama shuts down after the run.') : t('使用已有的本机 Ollama 服务。', 'Using your running Ollama instance.')} ${t('无自动投稿。', 'No uploads.')}</small></div></section>
  <div class="panel pad stack"><div class="between"><h2>${statusTitle}</h2>${busy ? icon('sync', 'spin') : '<code>EDIT-01</code>'}</div>
  ${
    job
-     ? `<div><strong>${esc(job.model)}</strong>${steps(job.stages)}</div>${job.error ? '<div class="callout warn">' + esc(job.error) + '</div>' : ''}${job.result && !busy ? '<div class="between wrap">' + tag(info(getRow(job.result)).k) + btn('detail:' + job.result, t('打开本次报告', 'Open report'), 'file', 'btn primary') + '</div>' : ''}`
+     ? `<div><strong>${esc(job.model)}</strong>${steps(job.stages)}</div>${job.error ? '<div class="callout warn">' + esc(job.error) + ' · ' + t('请重新检查本机环境。','Check the local setup above and retry.') + '</div>' : ''}${job.result && !busy ? '<div class="between wrap">' + tag(info(getRow(job.result)).k) + btn('detail:' + job.result, t('打开本次报告', 'Open report'), 'file', 'btn primary') + '</div>' : ''}`
      : `<p>${t('先核对结构化调用，再让 OpenCode 实际修改文件。每次重建会话，保留失败记录。', 'Verify a structured call, then ask OpenCode to edit a file in a fresh session per trial.')}</p><div class="kv"><div><small>${t('修改前', 'Before')}</small><code>status=pending</code></div><div><small>${t('目标', 'Target')}</small><code>status=ready</code></div></div>`
  }
  </div></div>`,
@@ -1052,6 +1084,7 @@ async function act(action, el) {
   if (a === 'retest') {
     if (job?.running) return toast(msg(Error('BUSY')));
     choice = getRow(id).report.model.name;
+    times = 3;
     inventory = null;
     return navigate('run');
   }

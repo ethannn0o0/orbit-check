@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+unset NODE_OPTIONS NODE_PATH CDPATH
+# The installer points one dedicated user command at the versioned launcher.
+launcher=$0
+if [ -L "$launcher" ]; then
+  dest=$(readlink "$launcher")
+  case "$dest" in /*) launcher=$dest ;; *) launcher=$(dirname "$launcher")/$dest ;; esac
+fi
+dir=$(cd -P "$(dirname "$launcher")" && pwd)
+node="$dir/runtime/node"
+[ -x "$node" ] || { echo 'Missing runtime. Extract the complete archive and check permissions.' >&2; exit 2; }
+# Finder and desktop launchers may not inherit a login shell's PATH.
+PATH="$PATH:$HOME/.opencode/bin:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin"
+export PATH
+case "${1-}" in
+  ''|desktop)
+    if [ "$#" -gt 0 ]; then shift; fi
+    echo "Orbit Check  /  Local workspace"
+    echo "Keep this window open. If needed, open the local URL below in your browser."
+    if [ -z "${ORBIT_CHECK_NO_OPEN-}" ] && { [ "$(uname -s)" = Darwin ] || [ -n "${DISPLAY-}${WAYLAND_DISPLAY-}" ]; }; then
+      set -- --open "$@"
+    fi
+    exec "$node" "$dir/app/bin/desktop.mjs" --idle 180 "$@"
+    ;;
+  *) exec "$node" "$dir/app/bin/orbit-check.mjs" "$@" ;;
+esac

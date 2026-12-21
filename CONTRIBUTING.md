@@ -15,9 +15,9 @@ You can help with a single run on your own machine. Any language is welcome. A d
 
 ## Run locally
 
-1. [Download and extract v0.3.0](https://github.com/ethannn0o0/orbit-check/releases/tag/v0.3.0). Use a personal development machine with Node.js 22.14+, OpenCode 2.x and Ollama. Check [scope and data](README.md#scope-and-data). The lab ran Windows x64. Other configurations may fail at setup.
+1. [Get the package for your platform](https://ethannn0o0.github.io/orbit-check/#download). Node.js is included. Use your own development computer with native OpenCode 2.x and Ollama. Check [scope and data](README.md#scope-and-data). The lab ran Windows x64. Other configurations may fail at setup.
 2. Use `ollama list` to find an installed tag and its ID. A build with the same name can change. Match the digest, quantization and client versions if possible. If anything differs, name the difference when sharing.
-3. Run the command from the retest page inside the extracted folder. Use a fresh output directory. Check the running context with `ollama ps` while the model is loaded if available. The Windows server requested 65,536 tokens.
+3. Use **Try 3 edits** in the desktop app or the CLI command on the retest page. Use a fresh output directory. Check the running context with `ollama ps` while the model is loaded if available. The Windows server requested 65,536 tokens.
 4. Read the resulting HTML and check the native call separately from the edit codes. Keep every attempt. A setup failure is useful in a discussion even if you cannot produce a report.
 
 On the retest page, **Compare my report.json** checks the local report against the lab digest, quantization and ordered result codes. The file stays in the tab. Review the comparison before you copy a draft. A matching result does not imply that the environments are identical.

@@ -1,6 +1,31 @@
 * {
   box-sizing: border-box;
 }
+.invite, .setup {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:17px 21px;
+}
+.invite.panel {
+  background:linear-gradient(103deg,#e7f7f1,#fff 76%);
+  border-color:#c8e3da;
+}
+.inviteMark {display:grid;place-items:center;background:#d1efe5;color:#006651;min-width:43px;height:43px;border-radius:14px}
+.inviteMark .ico {width:23px;height:23px}
+.inviteText {flex:1;min-width:240px}
+.inviteText strong {font-size:15px;color:#125141}
+.inviteText p,.helpSteps p {color:#465f6e;font-size:13px;margin:3px 0 0}
+.invite,.setup {flex-wrap:wrap}
+.setupList {flex:1;display:grid;grid-template-columns:repeat(3,minmax(105px,1fr));gap:12px}
+.setupItem {display:flex;align-items:center;gap:12px}
+.setupItem small,.setupItem strong {display:block}
+.setupItem>span {width:9px;height:9px;border-radius:50%;background:#d5892a;box-shadow:0 0 0 4px #fcf0db}
+.setupItem.ready>span {background:#0b9a7f;box-shadow:0 0 0 4px #ddf6ef}
+.helpSteps {order:3;flex-basis:100%;padding-top:9px;border-top:1px solid #dfe6ec}
+.helpSteps a {color:#067760;text-decoration:underline}
+@media(max-width:630px){.setupList{grid-template-columns:1fr 1fr;flex-basis:100%}.inviteMark{display:none}.inviteText{min-width:0;flex-basis:100%}.invite,.setup{padding:16px}}
+
 :root {
   --nav: #122336;
   --sea: #067c6a;

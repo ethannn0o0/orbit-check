@@ -530,6 +530,987 @@
         "ramGiB": 62,
         "requestedContext": 65536
       }
+    },
+    {
+      "id": "3c465f19deebbd360162b585",
+      "report": {
+        "schema": 1,
+        "version": "0.3.0",
+        "task": "EDIT-01",
+        "command": "run",
+        "utc": "2026-12-21T15:32:24.247Z",
+        "os": "win32",
+        "arch": "x64",
+        "ollama": "0.40.25",
+        "opencode": "2.6.6",
+        "model": {
+          "name": "qwen3:8b",
+          "quant": "Q4_K_M",
+          "digest": "500a1f067a9f",
+          "tools": true,
+          "thinking": true
+        },
+        "requestedRuns": 3,
+        "stages": [
+          {
+            "id": "server",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 39
+          },
+          {
+            "id": "model",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 27
+          },
+          {
+            "id": "client",
+            "attempt": 1,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1220
+          },
+          {
+            "id": "native",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 19150
+          },
+          {
+            "id": "edit",
+            "attempt": 1,
+            "code": "PASS",
+            "ok": true,
+            "ms": 6556,
+            "evidence": {
+              "reads": 1,
+              "edits": 1,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 2,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1169
+          },
+          {
+            "id": "edit",
+            "attempt": 2,
+            "code": "PASS",
+            "ok": true,
+            "ms": 9535,
+            "evidence": {
+              "reads": 1,
+              "edits": 1,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 3,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1194
+          },
+          {
+            "id": "edit",
+            "attempt": 3,
+            "code": "PASS",
+            "ok": true,
+            "ms": 20033,
+            "evidence": {
+              "reads": 1,
+              "edits": 1,
+              "toolErrors": 0
+            }
+          }
+        ],
+        "ok": true
+      },
+      "device": {
+        "gpu": "NVIDIA GeForce RTX 5080",
+        "vramMiB": 16303,
+        "ramGiB": 62,
+        "requestedContext": 65536
+      }
+    },
+    {
+      "id": "808099d719ff8bfb2362da2e",
+      "report": {
+        "schema": 1,
+        "version": "0.3.0",
+        "task": "EDIT-01",
+        "command": "run",
+        "utc": "2026-12-21T15:34:14.749Z",
+        "os": "win32",
+        "arch": "x64",
+        "ollama": "0.40.25",
+        "opencode": "2.6.6",
+        "model": {
+          "name": "llama3.1:8b",
+          "quant": "Q4_K_M",
+          "digest": "46e0c10c039e",
+          "tools": true,
+          "thinking": false
+        },
+        "requestedRuns": 3,
+        "stages": [
+          {
+            "id": "server",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 48
+          },
+          {
+            "id": "model",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 32
+          },
+          {
+            "id": "client",
+            "attempt": 1,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1210
+          },
+          {
+            "id": "native",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1874
+          },
+          {
+            "id": "edit",
+            "attempt": 1,
+            "code": "F03",
+            "ok": false,
+            "ms": 1468,
+            "evidence": {
+              "reads": 1,
+              "edits": 2,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 2,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1200
+          },
+          {
+            "id": "edit",
+            "attempt": 2,
+            "code": "F03",
+            "ok": false,
+            "ms": 1343,
+            "evidence": {
+              "reads": 1,
+              "edits": 2,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 3,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1176
+          },
+          {
+            "id": "edit",
+            "attempt": 3,
+            "code": "F03",
+            "ok": false,
+            "ms": 1341,
+            "evidence": {
+              "reads": 1,
+              "edits": 2,
+              "toolErrors": 0
+            }
+          }
+        ],
+        "ok": false
+      },
+      "device": {
+        "gpu": "NVIDIA GeForce RTX 5080",
+        "vramMiB": 16303,
+        "ramGiB": 62,
+        "requestedContext": 65536
+      }
+    },
+    {
+      "id": "6f1068fbcbd27eaba10d340d",
+      "report": {
+        "schema": 1,
+        "version": "0.3.0",
+        "task": "EDIT-01",
+        "command": "run",
+        "utc": "2026-12-21T15:35:12.124Z",
+        "os": "win32",
+        "arch": "x64",
+        "ollama": "0.40.25",
+        "opencode": "2.6.6",
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "quant": "Q4_K_M",
+          "digest": "dae161e27b0e",
+          "tools": true,
+          "thinking": false
+        },
+        "requestedRuns": 3,
+        "stages": [
+          {
+            "id": "server",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 44
+          },
+          {
+            "id": "model",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 27
+          },
+          {
+            "id": "client",
+            "attempt": 1,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1213
+          },
+          {
+            "id": "native",
+            "attempt": 0,
+            "code": "TOOL_TEXT",
+            "ok": false,
+            "ms": 1580
+          },
+          {
+            "id": "edit",
+            "attempt": 1,
+            "code": "F01",
+            "ok": false,
+            "ms": 1034,
+            "evidence": {
+              "reads": 0,
+              "edits": 0,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 2,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1170
+          },
+          {
+            "id": "edit",
+            "attempt": 2,
+            "code": "F01",
+            "ok": false,
+            "ms": 815,
+            "evidence": {
+              "reads": 0,
+              "edits": 0,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 3,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1181
+          },
+          {
+            "id": "edit",
+            "attempt": 3,
+            "code": "F01",
+            "ok": false,
+            "ms": 1058,
+            "evidence": {
+              "reads": 0,
+              "edits": 0,
+              "toolErrors": 0
+            }
+          }
+        ],
+        "ok": false
+      },
+      "device": {
+        "gpu": "NVIDIA GeForce RTX 5080",
+        "vramMiB": 16303,
+        "ramGiB": 62,
+        "requestedContext": 65536
+      }
+    },
+    {
+      "id": "f86e0f971e029cca4546c640",
+      "report": {
+        "schema": 1,
+        "version": "0.3.0",
+        "task": "EDIT-01",
+        "command": "run",
+        "utc": "2026-12-21T15:36:07.709Z",
+        "os": "win32",
+        "arch": "x64",
+        "ollama": "0.40.25",
+        "opencode": "2.6.6",
+        "model": {
+          "name": "mistral:7b",
+          "quant": "Q4_K_M",
+          "digest": "6577803aa9a0",
+          "tools": true,
+          "thinking": false
+        },
+        "requestedRuns": 3,
+        "stages": [
+          {
+            "id": "server",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 34
+          },
+          {
+            "id": "model",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 11
+          },
+          {
+            "id": "client",
+            "attempt": 1,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1211
+          },
+          {
+            "id": "native",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1605
+          },
+          {
+            "id": "edit",
+            "attempt": 1,
+            "code": "F01",
+            "ok": false,
+            "ms": 3334,
+            "evidence": {
+              "reads": 0,
+              "edits": 0,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 2,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1283
+          },
+          {
+            "id": "edit",
+            "attempt": 2,
+            "code": "F01",
+            "ok": false,
+            "ms": 3522,
+            "evidence": {
+              "reads": 0,
+              "edits": 0,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 3,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1185
+          },
+          {
+            "id": "edit",
+            "attempt": 3,
+            "code": "F01",
+            "ok": false,
+            "ms": 3521,
+            "evidence": {
+              "reads": 0,
+              "edits": 0,
+              "toolErrors": 0
+            }
+          }
+        ],
+        "ok": false
+      },
+      "device": {
+        "gpu": "NVIDIA GeForce RTX 5080",
+        "vramMiB": 16303,
+        "ramGiB": 62,
+        "requestedContext": 65536
+      }
+    },
+    {
+      "id": "3feaacba61d688a4f457e6cd",
+      "report": {
+        "schema": 1,
+        "version": "0.3.0",
+        "task": "EDIT-01",
+        "command": "run",
+        "utc": "2026-12-21T15:37:13.923Z",
+        "os": "win32",
+        "arch": "x64",
+        "ollama": "0.40.25",
+        "opencode": "2.6.6",
+        "model": {
+          "name": "deepseek-r1:7b",
+          "quant": "Q4_K_M",
+          "digest": "755ced02ce7b",
+          "tools": true,
+          "thinking": true
+        },
+        "requestedRuns": 3,
+        "stages": [
+          {
+            "id": "server",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 50
+          },
+          {
+            "id": "model",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 26
+          },
+          {
+            "id": "client",
+            "attempt": 1,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1219
+          },
+          {
+            "id": "native",
+            "attempt": 0,
+            "code": "TOOL_TEXT",
+            "ok": false,
+            "ms": 2962
+          },
+          {
+            "id": "edit",
+            "attempt": 1,
+            "code": "F01",
+            "ok": false,
+            "ms": 2488,
+            "evidence": {
+              "reads": 0,
+              "edits": 0,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 2,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1188
+          },
+          {
+            "id": "edit",
+            "attempt": 2,
+            "code": "F01",
+            "ok": false,
+            "ms": 2709,
+            "evidence": {
+              "reads": 0,
+              "edits": 0,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 3,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1197
+          },
+          {
+            "id": "edit",
+            "attempt": 3,
+            "code": "F01",
+            "ok": false,
+            "ms": 2367,
+            "evidence": {
+              "reads": 0,
+              "edits": 0,
+              "toolErrors": 0
+            }
+          }
+        ],
+        "ok": false
+      },
+      "device": {
+        "gpu": "NVIDIA GeForce RTX 5080",
+        "vramMiB": 16303,
+        "ramGiB": 62,
+        "requestedContext": 65536
+      }
+    },
+    {
+      "id": "bd41931d1371335da81bc30f",
+      "report": {
+        "schema": 1,
+        "version": "0.3.0",
+        "task": "EDIT-01",
+        "command": "run",
+        "utc": "2026-12-21T15:37:58.244Z",
+        "os": "win32",
+        "arch": "x64",
+        "ollama": "0.40.25",
+        "opencode": "2.6.6",
+        "model": {
+          "name": "phi4-mini:3.8b",
+          "quant": "Q4_K_M",
+          "digest": "78fad5d182a7",
+          "tools": true,
+          "thinking": false
+        },
+        "requestedRuns": 3,
+        "stages": [
+          {
+            "id": "server",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 60
+          },
+          {
+            "id": "model",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 31
+          },
+          {
+            "id": "client",
+            "attempt": 1,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1280
+          },
+          {
+            "id": "native",
+            "attempt": 0,
+            "code": "TOOL_TEXT",
+            "ok": false,
+            "ms": 7656
+          },
+          {
+            "id": "edit",
+            "attempt": 1,
+            "code": "F01",
+            "ok": false,
+            "ms": 704,
+            "evidence": {
+              "reads": 0,
+              "edits": 0,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 2,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1186
+          },
+          {
+            "id": "edit",
+            "attempt": 2,
+            "code": "F01",
+            "ok": false,
+            "ms": 893,
+            "evidence": {
+              "reads": 0,
+              "edits": 0,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 3,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1194
+          },
+          {
+            "id": "edit",
+            "attempt": 3,
+            "code": "F01",
+            "ok": false,
+            "ms": 887,
+            "evidence": {
+              "reads": 0,
+              "edits": 0,
+              "toolErrors": 0
+            }
+          }
+        ],
+        "ok": false
+      },
+      "device": {
+        "gpu": "NVIDIA GeForce RTX 5080",
+        "vramMiB": 16303,
+        "ramGiB": 62,
+        "requestedContext": 65536
+      }
+    },
+    {
+      "id": "92ee604f1cf9c7346ca63595",
+      "report": {
+        "schema": 1,
+        "version": "0.3.0",
+        "task": "EDIT-01",
+        "command": "run",
+        "utc": "2026-12-21T15:39:03.874Z",
+        "os": "win32",
+        "arch": "x64",
+        "ollama": "0.40.25",
+        "opencode": "2.6.6",
+        "model": {
+          "name": "gemma4:e2b",
+          "quant": "Q4_K_M",
+          "digest": "b37049369adf",
+          "tools": true,
+          "thinking": true
+        },
+        "requestedRuns": 3,
+        "stages": [
+          {
+            "id": "server",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 82
+          },
+          {
+            "id": "model",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 52
+          },
+          {
+            "id": "client",
+            "attempt": 1,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1224
+          },
+          {
+            "id": "native",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 20826
+          },
+          {
+            "id": "edit",
+            "attempt": 1,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1897,
+            "evidence": {
+              "reads": 1,
+              "edits": 1,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 2,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1181
+          },
+          {
+            "id": "edit",
+            "attempt": 2,
+            "code": "PASS",
+            "ok": true,
+            "ms": 3807,
+            "evidence": {
+              "reads": 1,
+              "edits": 1,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 3,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1181
+          },
+          {
+            "id": "edit",
+            "attempt": 3,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1975,
+            "evidence": {
+              "reads": 1,
+              "edits": 1,
+              "toolErrors": 0
+            }
+          }
+        ],
+        "ok": true
+      },
+      "device": {
+        "gpu": "NVIDIA GeForce RTX 5080",
+        "vramMiB": 16303,
+        "ramGiB": 62,
+        "requestedContext": 65536
+      }
+    },
+    {
+      "id": "a6a43c0c3085075b3814995a",
+      "report": {
+        "schema": 1,
+        "version": "0.3.0",
+        "task": "EDIT-01",
+        "command": "run",
+        "utc": "2026-12-21T15:40:43.962Z",
+        "os": "win32",
+        "arch": "x64",
+        "ollama": "0.40.25",
+        "opencode": "2.6.6",
+        "model": {
+          "name": "qwen3.5:9b",
+          "quant": "Q4_K_M",
+          "digest": "56671c2ab938",
+          "tools": true,
+          "thinking": true
+        },
+        "requestedRuns": 3,
+        "stages": [
+          {
+            "id": "server",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 77
+          },
+          {
+            "id": "model",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 39
+          },
+          {
+            "id": "client",
+            "attempt": 1,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1312
+          },
+          {
+            "id": "native",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 2530
+          },
+          {
+            "id": "edit",
+            "attempt": 1,
+            "code": "PASS",
+            "ok": true,
+            "ms": 3408,
+            "evidence": {
+              "reads": 1,
+              "edits": 1,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 2,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1188
+          },
+          {
+            "id": "edit",
+            "attempt": 2,
+            "code": "PASS",
+            "ok": true,
+            "ms": 3294,
+            "evidence": {
+              "reads": 1,
+              "edits": 1,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 3,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1207
+          },
+          {
+            "id": "edit",
+            "attempt": 3,
+            "code": "PASS",
+            "ok": true,
+            "ms": 3019,
+            "evidence": {
+              "reads": 1,
+              "edits": 1,
+              "toolErrors": 0
+            }
+          }
+        ],
+        "ok": true
+      },
+      "device": {
+        "gpu": "NVIDIA GeForce RTX 5080",
+        "vramMiB": 16303,
+        "ramGiB": 62,
+        "requestedContext": 65536
+      }
+    },
+    {
+      "id": "171efb99e61521f3ff3d4f35",
+      "report": {
+        "schema": 1,
+        "version": "0.3.0",
+        "task": "EDIT-01",
+        "command": "run",
+        "utc": "2026-12-21T15:43:14.110Z",
+        "os": "win32",
+        "arch": "x64",
+        "ollama": "0.40.25",
+        "opencode": "2.6.6",
+        "model": {
+          "name": "gpt-oss:20b",
+          "quant": "MXFP4",
+          "digest": "f38aa0c53da5",
+          "tools": true,
+          "thinking": true
+        },
+        "requestedRuns": 3,
+        "stages": [
+          {
+            "id": "server",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 84
+          },
+          {
+            "id": "model",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 46
+          },
+          {
+            "id": "client",
+            "attempt": 1,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1266
+          },
+          {
+            "id": "native",
+            "attempt": 0,
+            "code": "PASS",
+            "ok": true,
+            "ms": 16967
+          },
+          {
+            "id": "edit",
+            "attempt": 1,
+            "code": "PASS",
+            "ok": true,
+            "ms": 3148,
+            "evidence": {
+              "reads": 1,
+              "edits": 1,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 2,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1190
+          },
+          {
+            "id": "edit",
+            "attempt": 2,
+            "code": "PASS",
+            "ok": true,
+            "ms": 2853,
+            "evidence": {
+              "reads": 1,
+              "edits": 1,
+              "toolErrors": 0
+            }
+          },
+          {
+            "id": "client",
+            "attempt": 3,
+            "code": "PASS",
+            "ok": true,
+            "ms": 1204
+          },
+          {
+            "id": "edit",
+            "attempt": 3,
+            "code": "PASS",
+            "ok": true,
+            "ms": 4559,
+            "evidence": {
+              "reads": 1,
+              "edits": 1,
+              "toolErrors": 0
+            }
+          }
+        ],
+        "ok": true
+      },
+      "device": {
+        "gpu": "NVIDIA GeForce RTX 5080",
+        "vramMiB": 16303,
+        "ramGiB": 62,
+        "requestedContext": 65536
+      }
     }
   ]
 }

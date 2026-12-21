@@ -46,7 +46,7 @@ for (const row of records) {
   changed.extra = 'must not appear in the result';
   const test = compare(ref, JSON.stringify({ format: 'orbit-check/1', records: [changed] }));
   assert.ok(!test.sameBuild && test.sameCodes && !JSON.stringify(test).includes(changed.extra));
-  assert.throws(() => compare(llama, JSON.stringify(row)), /OTHER_MODEL/);
+  if (row.id !== llama.id) assert.throws(() => compare(llama, JSON.stringify(row)), /OTHER_MODEL/);
 }
 assert.throws(() => compare(llama, 'a'.repeat(65537)));
 assert.throws(() => compare(llama, JSON.stringify({ format: 'orbit-check/1', records })));

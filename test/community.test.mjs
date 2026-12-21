@@ -44,13 +44,13 @@ async function app(t, db, registry) {
   return { base, post };
 }
 
-test('bundled lab data covers five builds and 15 independent edits, including failures', () => {
+test('bundled lab data covers fourteen builds and 42 independent edits, including failures', () => {
   const edits = records.flatMap((r) => r.report.stages.filter((s) => s.id === 'edit'));
-  assert.equal(new Set(records.map((r) => r.report.model.digest)).size, 5);
-  assert.equal(edits.length, 15);
-  assert.equal(edits.filter((s) => s.ok).length, 5);
+  assert.equal(new Set(records.map((r) => r.report.model.digest)).size, 14);
+  assert.equal(edits.length, 42);
+  assert.equal(edits.filter((s) => s.ok).length, 17);
   assert.equal(edits.filter((s) => s.code === 'RECOVERED').length, 1);
-  assert.equal(new Set(records.map((r) => r.report.version)).size, 2);
+  assert.equal(new Set(records.map((r) => r.report.version)).size, 3);
   assert.deepEqual(readPack(JSON.stringify(pack(records))), records);
 });
 

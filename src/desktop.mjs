@@ -4,6 +4,7 @@ import { promisify } from 'node:util';
 import { readFile } from 'node:fs/promises';
 import { totalmem } from 'node:os';
 import { join } from 'node:path';
+import { probeClient } from './opencode.mjs';
 import { check, parse, VERSION } from './check.mjs';
 import { withRuntime } from './runtime.mjs';
 import { ollama, inventory, isModelId, isCloud } from './ollama.mjs';
@@ -162,9 +163,14 @@ export async function makeDesktop({
         if (busy()) return send(res, { error: 'BUSY' }, 409);
         reading = true;
         try {
-          const info = await runtime(new AbortController(), (ctx) => inventory(ctx.api));
+          const [info, client] = await runtime(new AbortController(), (ctx) => Promise.all([
+            inventory(ctx.api).catch((err) => ({ error: err.code || 'OLL_IO', version: null, models: [] })),
+            probeClient(ctx.opencode),
+          ]));
           return send(res, {
             version: info.version,
+            error: info.error,
+            client,
             models: info.models.map((m) => ({
               name: m.name,
               bytes: Number(m.size) || 0,

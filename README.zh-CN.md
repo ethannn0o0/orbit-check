@@ -1,21 +1,33 @@
-# Orbit Check 0.3.0
+# Orbit Check 0.4.0
 
 [中文官网](https://ethannn0o0.github.io/orbit-check/?lang=zh) · [下载最新版](https://github.com/ethannn0o0/orbit-check/releases/latest) · [全球兼容库](https://ethannn0o0.github.io/orbit-check-registry/) · [讨论区](https://github.com/ethannn0o0/orbit-check/discussions)
 
-[逐模型复测](https://ethannn0o0.github.io/orbit-check/?lang=zh#results)覆盖同一台 Windows 电脑的 14 个模型版本与 42 次文件编辑。v0.3.0 离线包内置首批 5 个版本，可在桌面端手动同步兼容库。欢迎用 Linux、macOS 或第二台 Windows 电脑[复测 Llama 3.1 8B](https://ethannn0o0.github.io/orbit-check/?model=llama3.1%3A8b&lang=zh#retest)，三次原始编辑均缺少目标行。
+[逐模型复测](https://ethannn0o0.github.io/orbit-check/?lang=zh#results)覆盖同一台 Windows 电脑的 14 个模型版本与 42 次文件编辑。v0.4.0 离线包内置全部 14 个版本，可在桌面端手动同步兼容库。欢迎用 Linux、macOS 或第二台 Windows 电脑[复测 Llama 3.1 8B](https://ethannn0o0.github.io/orbit-check/?model=llama3.1%3A8b&lang=zh#retest)，三次原始编辑均缺少目标行。
 
 [English](README.md) · [实测记录与测试协议](RESULTS.md) · [MIT 许可](LICENSE)
 
 它能检查 Ollama 的结构化工具调用，并让 OpenCode 在临时目录里实际修改一份三行文件。只有成功读取、成功编辑、文件内容正确三项同时满足，文件测试才通过。
 
-## 打开图形工作台
+## 安装与启动
+
+[官网下载中心](https://ethannn0o0.github.io/orbit-check/?lang=zh#download) · [v0.4.0 发行版与校验值](https://github.com/ethannn0o0/orbit-check/releases/tag/v0.4.0)
+
+六个平台包内置 Node.js 24.24.0 和许可文件。浏览报告无需预装开发环境。请使用可信来源。项目未进行应用签名或 Apple 公证，请保留操作系统的安全保护。
+
+- Windows x64 / ARM64 选择对应 ZIP，右键全部解压，双击 `Start Orbit Check.cmd`。使用时保留窗口。若浏览器未打开，复制控制台显示的本机地址。
+- Mac 和 Linux 用户可在空目录下载并检查发行版的 `install.sh`，对照发布页核对 SHA-256。执行 `sh install.sh --start` 自动选择架构、校验安装包并在用户目录安装。Linux 需要 glibc。下次用 `"$HOME/.local/bin/orbit-check"` 启动，无需 sudo。卸载命令为 `sh install.sh --uninstall`，保留个人数据库。
+- 也可在解压的 Mac 或 Linux 目录执行 `./orbit-check` 免安装运行。离线安装可用 `sh install.sh --archive 路径.tar.gz`。
+- 打开「本机检测」会检查本机 Ollama、原生 OpenCode 2.x 和模型。实际运行需要这些依赖，不会自动拉取模型。请只运行可信程序。首次社区复测可选 Llama 3.1 8B，先确认本机摘要。
+- 下方 CLI 命令中的 `node bin/orbit-check.mjs` 在 Windows 解压目录换成 `.\orbit-check.cmd`，在 Mac 和 Linux 解压目录换成 `./orbit-check`。
+
+## 从源码打开图形工作台
 
 需要 Node.js 22.14 或更新的稳定版本。Windows 双击 `Start-Orbit-Check.cmd`。其他平台可在源码目录执行 `npm start`。无需安装 npm 依赖。用左下角的电源按钮退出。关闭页面后启动器也会在空闲约三分钟时退出。仅监听本机回环端口。
 
-1. **全球兼容库**内置 5 个模型在同一台开发机上的 15 轮实测。按模型、显卡、版本、错误码、记录编号或 `#主题编号` 搜索。勾选 2 至 3 份报告并排比较。绿色表示直接通过，黄色表示出错后恢复，红色表示未通过。详情按相同标签和摘要前缀汇总，支持分环境查看。
+1. **全球兼容库**内置 14 个模型在同一台开发机上的 42 轮实测。按模型、显卡、版本、错误码、记录编号或 `#主题编号` 搜索。勾选 2 至 3 份报告并排比较。绿色表示直接通过，黄色表示出错后恢复，红色表示未通过。详情按相同标签和摘要前缀汇总，支持分环境查看。
 2. **本机检测**按已有编辑成绩和显存余量对本地模型排序。选择 1、3 或 5 轮。显存提示来自模型文件大小与首块可识别的 NVIDIA 显卡，上下文和其他资源还需要空间。检测历史只列出本工作台写入的实测。
 3. **论坛联动**可搜索讨论、粘贴主题链接或编号、复制中英文草稿。默认连接 GitHub Discussions，也可用 `--forum https://talk.example.org` 指定自己的 Discourse。不代发。勾选附带 JSON 后，其他人可直接把整段 Markdown 粘贴到「数据同步」导入并复测。硬件字段默认不分享。
-4. **数据同步**支持预览后导入旧版 `report.json` 和批量数据包，去重后保存在本机。点击「同步已审核数据」可主动拉取公共数据。初始 5 份报告均为单机实测。启动时加 `--offline` 可以关闭同步和链接导入。
+4. **数据同步**支持预览后导入旧版 `report.json` 和批量数据包，去重后保存在本机。点击「同步已审核数据」可主动拉取公共数据。初始 14 份报告均为单机实测。启动时加 `--offline` 可以关闭同步和链接导入。
 
 ## 贡献自己的真实结果
 

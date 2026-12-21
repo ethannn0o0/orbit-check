@@ -1,6 +1,6 @@
 {
   "name": "orbit-check-local",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Verify OpenCode file edits with Ollama, compare local and community results, and share reproducible reports on Discourse.",
   "type": "module",
   "license": "MIT",

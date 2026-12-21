@@ -2,7 +2,7 @@ import { ollama, inventory, inspectModel, toolProbe, Problem, isModelId } from '
 import { withWorkspace, client } from './opencode.mjs';
 import { parseArgs } from 'node:util';
 
-export const VERSION = '0.3.0';
+export const VERSION = '0.4.0';
 
 export function parse(argv) {
   const { values: v, positionals } = parseArgs({

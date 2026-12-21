@@ -108,15 +108,33 @@ export function verify(original, final, evidence) {
   if (!evidence.reads || !evidence.edits) throw new Problem('OC_EVENTS');
 }
 
+function binary(file) { return file ? resolve(file) : 'opencode'; }
+
+async function versionOf(call) {
+  const raw = (await call(['--version'])).trim();
+  const version = raw.match(/^(?:opencode\s+)?v?(2\.\d+\.\d+[\w.-]*)$/i)?.[1];
+  if (!version) throw new Problem('OC_VERSION');
+  return version;
+}
+
+// Inspect only the native executable in a disposable profile. Do not send a prompt.
+export async function probeClient(file) {
+  try {
+    const version = await withWorkspace(ctx =>
+      versionOf(args => runFile(binary(file), args, ctx, 10000)));
+    return { version };
+  } catch (e) {
+    return { error: e instanceof Problem ? e.code : 'OC_EXIT' };
+  }
+}
+
 export function client(options, ctx) {
   const { port, signal, timeout } = options;
-  const bin = options.opencode ? resolve(options.opencode) : 'opencode';
+  const bin = binary(options.opencode);
   const call = (args, ms=20000) => runFile(bin, args, ctx, ms, signal);
   return {
     async prepare(model) {
-      const raw = (await call(['--version'])).trim();
-      const version = raw.match(/^(?:opencode\s+)?v?(2\.\d+\.\d+[\w.-]*)$/i)?.[1];
-      if (!version) throw new Problem('OC_VERSION');
+      const version = await versionOf(call);
       const conf = config(model.name, port);
       const file = join(ctx.configDir,'opencode.json');
       await writeFile(file, JSON.stringify(conf), {flag:'wx',mode:0o600});
