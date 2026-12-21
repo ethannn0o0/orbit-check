@@ -29,7 +29,7 @@ jobs:
           test -x runtime/node
           sh -n orbit-check
           sh -n "Start Orbit Check.command"
-          lipo -verify_arch arm64 runtime/node
+          lipo runtime/node -verify_arch arm64
           file runtime/node
           codesign --verify --strict --verbose=2 runtime/node
           echo "Archive and Apple silicon runtime verified. This check does not execute ARM code."
