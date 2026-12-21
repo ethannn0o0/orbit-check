@@ -4,6 +4,8 @@ You can help with a single run on your own machine. Any language is welcome. A d
 
 [English](https://ethannn0o0.github.io/orbit-check/?lang=en#results) · [中文复测指南](https://ethannn0o0.github.io/orbit-check/?lang=zh#results) · [日本語で再テスト](https://ethannn0o0.github.io/orbit-check/?lang=ja#results)
 
+[Reply to the Llama retest thread](https://github.com/ethannn0o0/orbit-check/discussions/1) or [try the install guide without running any model](https://github.com/ethannn0o0/orbit-check/issues/2).
+
 ## Pick a question
 
 | Your setup | What to try |

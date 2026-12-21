@@ -4,6 +4,10 @@
 
 [逐模型复测](https://ethannn0o0.github.io/orbit-check/?lang=zh#results)覆盖同一台 Windows 电脑的 14 个模型版本与 42 次文件编辑。v0.4.0 离线包内置全部 14 个版本，可在桌面端手动同步兼容库。欢迎用 Linux、macOS 或第二台 Windows 电脑[复测 Llama 3.1 8B](https://ethannn0o0.github.io/orbit-check/?model=llama3.1%3A8b&lang=zh#retest)，三次原始编辑均缺少目标行。
 
+[首轮社区复测讨论](https://github.com/ethannn0o0/orbit-check/discussions/1) · [无需模型的 Mac 和 Linux 入门任务](https://github.com/ethannn0o0/orbit-check/issues/2)
+
+同一台电脑用 [Windows 0.4.0 解压包](docs/retests/windows-0.4.0.json)又测了一组，原生调用通过，文件编辑三轮均为 F03。两组共六次编辑均缺少目标行。新一组单独保存，不计入原有 14 份数据。欢迎分享其他机器的结果。
+
 [English](README.md) · [实测记录与测试协议](RESULTS.md) · [MIT 许可](LICENSE)
 
 它能检查 Ollama 的结构化工具调用，并让 OpenCode 在临时目录里实际修改一份三行文件。只有成功读取、成功编辑、文件内容正确三项同时满足，文件测试才通过。

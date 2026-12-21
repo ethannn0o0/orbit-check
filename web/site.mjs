@@ -2,6 +2,7 @@ import { translations, phrases } from './languages.mjs';
 import { registry, website, repo, stats, matches, command, retest, evidence } from './lab.mjs';
 import { results } from './results.mjs';
 import { compare } from './compare.mjs';
+import { asset, bundles, launchCommand, verifyCommand } from './packages.mjs';
 
 const $ = (s) => document.querySelector(s);
 const lang = $('#lang'),
@@ -32,6 +33,78 @@ try {
 if (languages.includes(param('lang'))) initial = param('lang');
 lang.value = languages.includes(initial) ? initial : 'en';
 
+const localText = (en, zh, ja) => [en, zh, ja][lang.selectedIndex];
+let platform = /Windows/i.test(navigator.userAgent)
+  ? 'win'
+  : /Macintosh/i.test(navigator.userAgent)
+    ? 'darwin'
+    : /Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent)
+      ? 'linux'
+      : 'win';
+let cliMode = platform === 'win' ? 'win' : 'portable';
+function renderDownloads() {
+  for (const btn of document.querySelectorAll('[data-os]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.os === platform));
+    btn.onclick = () => {
+      platform = btn.dataset.os;
+      cliMode = platform === 'win' ? 'win' : 'portable';
+      renderDownloads();
+    };
+  }
+  const win = platform === 'win',
+    mac = platform === 'darwin';
+  const option = (id, label, desc, primary = false) =>
+    `<a class="build ${primary ? 'recommended' : ''}" href="${asset(id)}"><span><strong>${label}</strong><small>${desc} · ${id === 'installer' ? '6 KB' : bundles[id].size + ' MB'}</small></span>${icon('download')}</a>`;
+  const row = (cpu) => {
+    const arm = cpu === 'arm64';
+    const label = mac
+      ? arm
+        ? 'Apple silicon'
+        : 'Intel Mac'
+      : (win ? 'Windows ' : 'Linux ') + (arm ? 'ARM64' : 'x64');
+    return option(
+      platform + '-' + cpu,
+      label,
+      win ? (arm ? 'Snapdragon · ZIP' : 'Intel / AMD · ZIP') : (mac ? 'Portable' : 'glibc') + ' · tar.gz',
+      win && !arm,
+    );
+  };
+  const notes = win
+    ? localText(
+        'Extract the entire ZIP, then double-click Start Orbit Check.cmd. Keep the terminal open.',
+        '先解压全部文件，再双击 Start Orbit Check.cmd。使用时请保留终端窗口。',
+        'ZIP をすべて展開し、Start Orbit Check.cmd をダブルクリック。ターミナルは閉じないでください。',
+      )
+    : localText(
+        'Save install.sh in an empty folder. Review the script, then run this command there to verify and start. No sudo.',
+        '将 install.sh 保存到空目录，检查脚本后在该目录执行下面的校验和启动命令。无需 sudo。',
+        '空のフォルダーに install.sh を保存し、内容を確認。そこで次のコマンドを実行して検証・起動します。sudo は不要です。',
+      );
+  const portable = localText(
+    'Or unpack the matching archive and run ./orbit-check',
+    '也可解压对应架构的文件，执行 ./orbit-check',
+    '展開先で ./orbit-check を直接実行することもできます',
+  );
+  const auto = localText('Automatic installer', '自动安装工具', '自動インストーラー');
+  $('#builds').innerHTML =
+    (win
+      ? '<div class="buildpair">' + row('x64') + row('arm64') + '</div>'
+      : option('installer', auto, 'install.sh · x64 + ARM64', true)) +
+    '<p>' +
+    notes +
+    '</p>' +
+    (win
+      ? ''
+      : `<div class="step"><code>${verifyCommand(platform)}</code><button id="installCopy" class="square" aria-label="${t('copy')}" title="${t('copy')}">${icon('copy')}</button></div>
+    <details><summary>${portable}</summary><div class="buildpair">${mac ? row('arm64') + row('x64') : row('x64') + row('arm64')}</div></details>`) +
+    '<a class="link" href="' +
+    repo +
+    '#install-the-desktop-workspace">' +
+    localText('Setup, security & removal', '安装、安全说明与卸载', '導入と削除の手順') +
+    icon('arrow-up-right') +
+    '</a>';
+  if (!win) $('#installCopy').onclick = () => copy(verifyCommand(platform));
+}
 function render() {
   const subset = results.filter((row) => matches(row, search.value, filter.value));
   const visible = expanded ? subset : subset.slice(0, 5);
@@ -90,6 +163,7 @@ function translate() {
     'RTX 5080',
   ].join(' · ');
   render();
+  renderDownloads();
 }
 lang.onchange = () => {
   try {
@@ -140,7 +214,7 @@ async function copy(value) {
   try {
     await navigator.clipboard.writeText(value);
     const notice = $('#notice');
-    $('#panel').append(notice);
+    (dialog.open ? $('#panel') : document.body).append(notice);
     notice.textContent = t('copied');
     clearTimeout(timer);
     timer = setTimeout(() => {
@@ -191,7 +265,8 @@ function finding(row) {
   return summary[code]?.[lang.selectedIndex] || row.codes.join(' / ');
 }
 function openPanel(row) {
-  const cmd = command(row);
+  const cmd = () => launchCommand(command(row), cliMode);
+  const firstRetest = row.id === '808099d719ff8bfb2362da2e';
   const draft = [
     'EDIT-01 · ' + row.name,
     evidence(row),
@@ -208,8 +283,13 @@ function openPanel(row) {
     <p class="finding">${finding(row)}</p>
     <div class="links">${link(evidence(row), t('report'))}<button class="link" id="share">${t('share')}${icon('copy')}</button></div>
     <h3>${t('setup')}</h3><p>${t('install')}</p>
-    <div class="links">${link(repo + '/releases/download/v0.3.0/Orbit-Check-0.3.0.zip', t('download'))}${link(repo + '#quick-start', t('docs'))}${link('https://ollama.com/library/' + row.name, t('modelPage'))}</div>
-    <h3>${t('run')}</h3><div class="step"><code>${cmd}</code><button class="square" aria-label="${t('copy')}" title="${t('copy')}" id="copy">${icon('copy')}</button></div>
+    <div class="links">${link(website + '?lang=' + lang.value + '#download', t('download'))}${link(repo + '#quick-start', t('docs'))}${link('https://ollama.com/library/' + row.name, t('modelPage'))}</div>
+    <h3>${t('run')}</h3>
+    <select id="cliMode" aria-label="${localText('Command for', '命令适用平台', 'コマンドの種類')}">
+      <option value="win">Windows · PowerShell</option>
+      <option value="portable">macOS / Linux · ${localText('Extracted folder', '解压目录', '展開先')}</option>
+      <option value="installed">macOS / Linux · install.sh</option>
+    </select><div class="step"><code id="cli">${cmd()}</code><button class="square" aria-label="${t('copy')}" title="${t('copy')}" id="copy">${icon('copy')}</button></div>
     <p>${t('output')}</p>
     <h3>${t('next')}</h3>
     <div class="local"><div class="picker"><button class="link" id="choose">${t('compare')}</button><span>${t('private')}</span></div>
@@ -220,9 +300,14 @@ function openPanel(row) {
     <p>${t('contribute')}</p>
     <div class="links">${link(repo + '/discussions?query=' + encodeURIComponent('"' + row.name + '" "EDIT-01"'), ['Find related discussions', '查找相关讨论', '関連する議論を探す'][lang.selectedIndex])}</div>
     <div class="cta"><a class="btn ink" target="_blank" rel="noreferrer" href="${registry}#contribute">${t('submit')}${icon('arrow-up-right')}</a>
-      <a class="btn" target="_blank" rel="noreferrer" href="${repo}/discussions/new?category=general">${t('newTopic')}</a>
+      <a class="btn" target="_blank" rel="noreferrer" href="${repo}/discussions/${firstRetest ? '1' : 'new?category=general'}">${t(firstRetest ? 'discuss' : 'newTopic')}</a>
       <button class="link" id="draft">${['Copy draft', '复制讨论草稿', '下書きをコピー'][lang.selectedIndex]}${icon('copy')}</button></div><p class="foot">${t('privacy')}</p>`;
-  $('#copy').onclick = () => copy(cmd);
+  $('#cliMode').value = cliMode;
+  $('#cliMode').onchange = (e) => {
+    cliMode = e.target.value;
+    $('#cli').textContent = cmd();
+  };
+  $('#copy').onclick = () => copy(cmd());
   $('#share').onclick = () => copy(website + retest(row).replace('#', '&lang=' + lang.value + '#'));
   const input = $('#local-file'),
     output = $('#comparison'),

@@ -72,8 +72,8 @@
             height="1024"
           />
           <div class="intro">
-            <a class="eyebrow" href="https://github.com/ethannn0o0/orbit-check/releases/tag/v0.3.0"
-              ><span class="spark"></span>v0.3.0<span class="slash">/</span
+            <a class="eyebrow" href="https://github.com/ethannn0o0/orbit-check/releases/tag/v0.4.0"
+              ><span class="spark"></span>v0.4.0<span class="slash">/</span
               ><span data-t="open">Open source</span></a
             >
             <h1>
@@ -84,12 +84,9 @@
               on disk.
             </p>
             <div class="cta">
-              <a
-                class="btn mint"
-                href="https://github.com/ethannn0o0/orbit-check/releases/download/v0.3.0/Orbit-Check-0.3.0.zip"
-                download
+              <a class="btn mint" href="#download"
                 ><img class="icon" src="assets/icons/download.svg" alt="" /><span data-t="download"
-                  >Download ZIP</span
+                  >Download</span
                 ></a
               >
               <a class="btn" href="#results"
@@ -97,7 +94,7 @@
                 ><img class="icon" src="assets/icons/arrow-down.svg" alt=""
               /></a>
             </div>
-            <small data-t="requires">Node.js 22.14+ · OpenCode 2.x · Ollama</small>
+            <small data-t="requires">Windows · macOS · Linux · Node.js included</small>
           </div>
         </div>
       </section>
@@ -149,6 +146,36 @@
           /></a>
         </div>
       </section>
+      <section id="download">
+        <div class="wrap block install-layout">
+          <div>
+            <div class="eyebrow">Orbit Check / v0.4.0</div>
+            <h2 data-t="getTitle">Ready to run locally.</h2>
+            <p data-t="getIntro">
+              Browse 14 reports offline. For a live test, start Ollama and use an installed model with
+              OpenCode 2.x.
+            </p>
+            <div class="platforms" role="group" aria-label="Operating system">
+              <button data-os="win" aria-pressed="true">Windows</button>
+              <button data-os="darwin" aria-pressed="false">macOS</button>
+              <button data-os="linux" aria-pressed="false">Linux</button>
+            </div>
+            <div class="release-links">
+              <a href="https://github.com/ethannn0o0/orbit-check/releases/tag/v0.4.0" data-t="allBuilds"
+                >All downloads</a
+              >
+              <a href="https://github.com/ethannn0o0/orbit-check/releases/download/v0.4.0/SHA256SUMS.txt"
+                >SHA-256 ↗</a
+              >
+            </div>
+          </div>
+          <div id="builds" aria-live="polite">
+            <a class="btn mint" href="https://github.com/ethannn0o0/orbit-check/releases/tag/v0.4.0"
+              >GitHub Releases</a
+            >
+          </div>
+        </div>
+      </section>
       <section id="method">
         <div class="wrap block double">
           <div>
@@ -180,8 +207,8 @@
         <div class="eyebrow" data-t="community">Community</div>
         <h2 data-t="team">Can you reproduce this?</h2>
         <p data-t="challenge">
-          Llama 3.1 8B called the tool on Windows. All three edits missed the target line. What happens on
-          Linux or Apple Silicon?
+          Two runs on one Windows PC. Llama 3.1 8B passed both tool checks but missed the target line in all
+          six edits. Can you reproduce it on a Mac, Linux or another Windows PC?
         </p>
         <div class="cta">
           <a class="btn ink" href="?model=llama3.1%3A8b#retest" data-model="llama3.1:8b"
@@ -194,11 +221,15 @@
             data-t="submit"
             >Contribute a report</a
           >
-          <a class="link" href="https://github.com/ethannn0o0/orbit-check/discussions"
-            ><span data-t="discuss">Join discussions</span
+          <a class="link" href="https://github.com/ethannn0o0/orbit-check/discussions/1"
+            ><span data-t="discuss">Join the retest thread</span
             ><img class="icon" src="assets/icons/arrow-up-right.svg" alt=""
           /></a>
         </div>
+        <a class="link" href="https://github.com/ethannn0o0/orbit-check/issues/2"
+          ><span data-t="setupTask">No model installed? Check the setup guide on Mac or Linux</span
+          ><img class="icon" src="assets/icons/arrow-up-right.svg" alt=""
+        /></a>
         <p class="caption" data-t="privacy">
           Local by default. GitHub submissions are public and reviewed before inclusion. All languages
           welcome.

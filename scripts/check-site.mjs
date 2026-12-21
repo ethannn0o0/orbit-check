@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { bundles, asset, launchCommand, verifyCommand, release } from '../web/packages.mjs';
 import { compare } from '../web/compare.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { results } from '../web/results.mjs';
@@ -50,4 +51,21 @@ for (const row of records) {
 }
 assert.throws(() => compare(llama, 'a'.repeat(65537)));
 assert.throws(() => compare(llama, JSON.stringify({ format: 'orbit-check/1', records })));
+assert.equal(release, JSON.parse(readFileSync('package.json', 'utf8')).version);
+assert.ok(html.includes('id="download"'));
+for (const target of Object.keys(JSON.parse(readFileSync('scripts/node-runtime.json', 'utf8')).sha256)) {
+  const suffix = target.startsWith('win-') ? 'zip' : 'tar.gz';
+  assert.ok(
+    asset(target).endsWith('/v' + release + '/Orbit-Check-' + release + '-' + target + '.' + suffix),
+  );
+  assert.match(bundles[target].sha, /^[0-9a-f]{64}$/);
+}
+for (const platform of ['darwin', 'linux'])
+  assert.ok(verifyCommand(platform).includes(bundles.installer.sha));
+for (const platform of ['win', 'portable', 'installed']) {
+  const line = launchCommand(command(llama), platform);
+  assert.ok(line.endsWith('run --model llama3.1:8b --repeat 3 --out retest-llama3.1-8b'));
+  assert.ok(!line.startsWith('node '));
+}
+assert.equal(launchCommand(command(llama), 'win').split(' ')[0], '.\\orbit-check.cmd');
 console.log('Site checks passed for', results.length, 'models and three languages.');

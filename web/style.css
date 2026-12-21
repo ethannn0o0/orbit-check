@@ -541,6 +541,161 @@ h2 {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+#download {
+  background: #09202b;
+  color: white;
+}
+.install-layout {
+  display: grid;
+  grid-template-columns: 0.87fr 1fr;
+  gap: 7%;
+  align-items: center;
+}
+#download .eyebrow {
+  color: var(--mint);
+}
+#download p {
+  max-width: 49ch;
+  margin: 15px 0 22px;
+  line-height: 1.65;
+  color: #c0d3da;
+}
+.platforms,
+.release-links,
+.buildpair {
+  display: flex;
+  gap: 10px;
+}
+.platforms {
+  background: #071720;
+  width: fit-content;
+  border-radius: 10px;
+  padding: 5px;
+  gap: 2px;
+}
+.platforms button {
+  padding: 9px 17px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #cae0e6;
+}
+.platforms [aria-pressed='true'] {
+  background: var(--mint);
+  color: #04352e;
+}
+.platforms [aria-pressed='false']:hover {
+  background: #254451;
+}
+.release-links {
+  margin-top: 19px;
+  gap: 22px;
+  color: #b4cdd6;
+  font-size: 13px;
+}
+.release-links a:hover {
+  text-decoration: underline;
+}
+#builds {
+  background: #f7fbfa;
+  color: var(--ink);
+  border-radius: 17px;
+  padding: 25px;
+  min-width: 0;
+}
+.build {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  border: 1px solid #d0dedb;
+  padding: 15px 17px;
+  border-radius: 11px;
+}
+.build:hover,
+.build.recommended:hover {
+  background: #c8f9ea;
+}
+.build.recommended {
+  background: #dff8ee;
+  border-color: #a6ded0;
+}
+.build strong,
+.build small {
+  display: block;
+}
+.build strong {
+  font: 700 19px/1.3 var(--title);
+  letter-spacing: -0.03em;
+}
+.build small {
+  color: #435e66;
+  font-size: 12px;
+  margin-top: 4px;
+}
+#download #builds p {
+  margin: 15px 0;
+  max-width: 65ch;
+  font-size: 14px;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+#builds details {
+  margin: 15px 0;
+  font-size: 13px;
+  color: var(--teal);
+}
+#builds summary {
+  cursor: pointer;
+}
+#builds .step code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#builds details .buildpair {
+  margin-top: 14px;
+}
+#community > a.link {
+  white-space: normal;
+}
+#cliMode {
+  border: 1px solid #d0dedb;
+  background: white;
+  border-radius: 7px;
+  font-size: 13px;
+  padding: 6px 9px;
+  max-width: 100%;
+  margin: 8px 0;
+}
+@media (max-width: 960px) {
+  .install-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  #download p {
+    max-width: 620px;
+  }
+}
+@media (max-width: 540px) {
+  .platforms button {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  #builds {
+    padding: 16px;
+  }
+  .buildpair {
+    flex-direction: column;
+  }
+  .build {
+    padding: 11px 14px;
+  }
+  .build strong {
+    font-size: 17px;
+  }
+}
 #method {
   background: #eaf1f2;
   border-block: 1px solid var(--line);

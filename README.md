@@ -8,7 +8,11 @@ Did the local coding agent actually edit the file? Test an installed Ollama mode
 
 Orbit Check 0.4.0 includes a bilingual desktop workspace, a command line and an optional moderated registry. The application uses the [SQLite module bundled with Node.js](https://nodejs.org/api/sqlite.html) and has no runtime npm dependencies.
 
-## Can you reproduce a result?
+## Join the first community retest
+
+[Llama 3.1 8B discussion](https://github.com/ethannn0o0/orbit-check/discussions/1) · [First contribution without a model](https://github.com/ethannn0o0/orbit-check/issues/2)
+
+The [original batch](https://ethannn0o0.github.io/orbit-check-registry/r/808099d719ff8bfb2362da2e/) and the [Windows 0.4.0 package retest](docs/retests/windows-0.4.0.json) both passed the native call. All six edits missed the expected line. Both batches came from one Windows PC. The second batch is a packaging check and is kept separate from the 14 lab records. We'd like to hear what happens on another machine.
 
 The [lab table](https://ethannn0o0.github.io/orbit-check/#results) has 14 builds and 42 EDIT-01 attempts on one Windows computer. All 14 baselines are bundled. Use the desktop registry sync for new community reports. We want independent retests with the same digest, especially on Linux and macOS.
 
