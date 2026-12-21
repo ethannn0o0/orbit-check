@@ -41,7 +41,7 @@ function run([file, args], cwd = home, success = true) {
     env,
     cwd,
     encoding: 'utf8',
-    timeout: 35000,
+    timeout: 115000,
     windowsHide: true,
     windowsVerbatimArguments: win && file === process.env.ComSpec,
   });
@@ -121,7 +121,9 @@ try {
     assert.equal(readFileSync(installed, 'utf8'), 'user file');
     rmSync(installed);
     install(local);
-    install(local);
+    // In CI, also test the end-user HTTPS download path from the pinned installer.
+    if (process.env.GITHUB_ACTIONS === 'true') install([]);
+    else install(local);
     assert.equal(run(shell(installed, ['--version'])).trim(), version);
     await start(src, true);
     mkdirSync(join(home, '.orbit-check'), { recursive: true });
