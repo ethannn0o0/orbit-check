@@ -1,0 +1,109 @@
+{
+  "id": "b26855f744ed4ff8c75b51c6",
+  "report": {
+    "schema": 1,
+    "version": "0.4.0",
+    "task": "EDIT-01",
+    "command": "run",
+    "utc": "2026-12-21T16:02:17.572Z",
+    "os": "win32",
+    "arch": "x64",
+    "ollama": "0.40.25",
+    "opencode": "2.6.6",
+    "model": {
+      "name": "llama3.1:8b",
+      "quant": "Q4_K_M",
+      "digest": "46e0c10c039e",
+      "tools": true,
+      "thinking": false
+    },
+    "requestedRuns": 3,
+    "stages": [
+      {
+        "id": "server",
+        "attempt": 0,
+        "code": "PASS",
+        "ok": true,
+        "ms": 46
+      },
+      {
+        "id": "model",
+        "attempt": 0,
+        "code": "PASS",
+        "ok": true,
+        "ms": 33
+      },
+      {
+        "id": "client",
+        "attempt": 1,
+        "code": "PASS",
+        "ok": true,
+        "ms": 1217
+      },
+      {
+        "id": "native",
+        "attempt": 0,
+        "code": "PASS",
+        "ok": true,
+        "ms": 2621
+      },
+      {
+        "id": "edit",
+        "attempt": 1,
+        "code": "F03",
+        "ok": false,
+        "ms": 1392,
+        "evidence": {
+          "reads": 1,
+          "edits": 2,
+          "toolErrors": 0
+        }
+      },
+      {
+        "id": "client",
+        "attempt": 2,
+        "code": "PASS",
+        "ok": true,
+        "ms": 1203
+      },
+      {
+        "id": "edit",
+        "attempt": 2,
+        "code": "F03",
+        "ok": false,
+        "ms": 1350,
+        "evidence": {
+          "reads": 1,
+          "edits": 2,
+          "toolErrors": 0
+        }
+      },
+      {
+        "id": "client",
+        "attempt": 3,
+        "code": "PASS",
+        "ok": true,
+        "ms": 1179
+      },
+      {
+        "id": "edit",
+        "attempt": 3,
+        "code": "F03",
+        "ok": false,
+        "ms": 1439,
+        "evidence": {
+          "reads": 1,
+          "edits": 2,
+          "toolErrors": 0
+        }
+      }
+    ],
+    "ok": false
+  },
+  "device": {
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "vramMiB": 16303,
+    "ramGiB": 62,
+    "requestedContext": 65536
+  }
+}
