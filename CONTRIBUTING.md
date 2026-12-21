@@ -20,6 +20,8 @@ You can help with a single run on your own machine. Any language is welcome. A d
 3. Run the command from the retest page inside the extracted folder. Use a fresh output directory. Check the running context with `ollama ps` while the model is loaded if available. The Windows server requested 65,536 tokens.
 4. Read the resulting HTML and check the native call separately from the edit codes. Keep every attempt. A setup failure is useful in a discussion even if you cannot produce a report.
 
+On the retest page, **Compare my report.json** checks the local report against the lab digest, quantization and ordered result codes. The file stays in the tab. Review the comparison before you copy a draft. A matching result does not imply that the environments are identical.
+
 ## Share only what you choose
 
 - To submit a measurement, [review one report.json](https://ethannn0o0.github.io/orbit-check-registry/#contribute). Inspect tags and optional hardware. If you agree to share under MIT, follow the instructions to copy it to a public issue. Do not attach logs, profiles, credentials, private tags or paths. A maintainer checks the record before inclusion. GitHub issues and identity are public upon submission.

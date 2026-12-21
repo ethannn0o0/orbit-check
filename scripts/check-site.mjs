@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { compare } from '../web/compare.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { results } from '../web/results.mjs';
 import { translations, phrases } from '../web/languages.mjs';
@@ -33,4 +34,20 @@ assert.ok(matches(llama, 'LLAMA', 'gap'));
 assert.ok(!matches(llama, '', 'clean'));
 assert.equal(stats(results.find((r) => r.name === 'qwen3.5:4b')).passed, 3);
 assert.throws(() => command({ name: 'unknown; other command' }));
+assert.equal(readFileSync('web/schema.mjs', 'utf8'), readFileSync('src/schema.mjs', 'utf8'));
+const { records } = JSON.parse(readFileSync('data/reference.json', 'utf8'));
+for (const row of records) {
+  const ref = results.find((x) => x.id === row.id);
+  const outcome = compare(ref, JSON.stringify(row.report));
+  assert.ok(outcome.sameBuild && outcome.sameCodes);
+  assert.equal(outcome.lab, outcome.mine);
+  const changed = structuredClone(row);
+  changed.report.model.digest = '000000000000';
+  changed.extra = 'must not appear in the result';
+  const test = compare(ref, JSON.stringify({ format: 'orbit-check/1', records: [changed] }));
+  assert.ok(!test.sameBuild && test.sameCodes && !JSON.stringify(test).includes(changed.extra));
+  assert.throws(() => compare(llama, JSON.stringify(row)), /OTHER_MODEL/);
+}
+assert.throws(() => compare(llama, 'a'.repeat(65537)));
+assert.throws(() => compare(llama, JSON.stringify({ format: 'orbit-check/1', records })));
 console.log('Site checks passed for', results.length, 'models and three languages.');

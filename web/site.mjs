@@ -1,6 +1,7 @@
 import { translations, phrases } from './languages.mjs';
 import { registry, website, repo, stats, matches, command, retest, evidence } from './lab.mjs';
 import { results } from './results.mjs';
+import { compare } from './compare.mjs';
 
 const $ = (s) => document.querySelector(s);
 const lang = $('#lang'),
@@ -210,14 +211,61 @@ function openPanel(row) {
     <div class="links">${link(repo + '/releases/download/v0.3.0/Orbit-Check-0.3.0.zip', t('download'))}${link(repo + '#quick-start', t('docs'))}${link('https://ollama.com/library/' + row.name, t('modelPage'))}</div>
     <h3>${t('run')}</h3><div class="step"><code>${cmd}</code><button class="square" aria-label="${t('copy')}" title="${t('copy')}" id="copy">${icon('copy')}</button></div>
     <p>${t('output')}</p>
-    <h3>${t('next')}</h3><p>${t('contribute')}</p>
+    <h3>${t('next')}</h3>
+    <div class="local"><div class="picker"><button class="link" id="choose">${t('compare')}</button><span>${t('private')}</span></div>
+      <input type="file" id="local-file" hidden accept=".json,application/json">
+      <output aria-live="polite" id="comparison"></output>
+      <button id="clear" hidden>${t('clear')}</button>
+    </div>
+    <p>${t('contribute')}</p>
     <div class="links">${link(repo + '/discussions?query=' + encodeURIComponent('"' + row.name + '" "EDIT-01"'), ['Find related discussions', '查找相关讨论', '関連する議論を探す'][lang.selectedIndex])}</div>
     <div class="cta"><a class="btn ink" target="_blank" rel="noreferrer" href="${registry}#contribute">${t('submit')}${icon('arrow-up-right')}</a>
       <a class="btn" target="_blank" rel="noreferrer" href="${repo}/discussions/new?category=general">${t('newTopic')}</a>
       <button class="link" id="draft">${['Copy draft', '复制讨论草稿', '下書きをコピー'][lang.selectedIndex]}${icon('copy')}</button></div><p class="foot">${t('privacy')}</p>`;
   $('#copy').onclick = () => copy(cmd);
   $('#share').onclick = () => copy(website + retest(row).replace('#', '&lang=' + lang.value + '#'));
-  $('#draft').onclick = () => copy(draft);
+  const input = $('#local-file'),
+    output = $('#comparison'),
+    clear = $('#clear');
+  let revision = 0;
+  const reset = () => {
+    revision++;
+    input.value = '';
+    clear.hidden = true;
+    output.textContent = '';
+    $('#draft').onclick = () => copy(draft);
+  };
+  reset();
+  clear.onclick = reset;
+  $('#choose').onclick = () => input.click();
+  input.onchange = async () => {
+    const file = input.files[0];
+    if (!file) return;
+    reset();
+    const now = revision;
+    try {
+      if (file.size > 65536) throw Error('INVALID_RECORD');
+      const result = compare(row, await file.text());
+      if (revision !== now || !input.isConnected || !dialog.open) return;
+      const note =
+        t(result.sameBuild ? 'sameBuild' : 'otherBuild') +
+        ' · ' +
+        t(result.sameCodes ? 'sameCodes' : 'otherCodes');
+      const preview = [
+        note,
+        t('lab') + '   ' + result.lab,
+        t('mine') + '   ' + result.mine,
+        result.versions,
+        result.build,
+      ].join('\n');
+      output.textContent = preview;
+      $('#draft').onclick = () => copy(['EDIT-01 · ' + row.name, evidence(row), preview].join('\n'));
+    } catch (err) {
+      if (revision !== now || !input.isConnected || !dialog.open) return;
+      output.textContent = t(err.message === 'OTHER_MODEL' ? 'another' : 'invalid');
+    }
+    clear.hidden = false;
+  };
   $('#close').onclick = closePanel;
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
@@ -237,6 +285,7 @@ function route() {
   const row = results.find((r) => r.name === param('model'));
   if (location.hash === '#retest' && row) openPanel(row);
   else if (dialog.open) {
+    $('#clear')?.click();
     dialog.close();
     if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
     returnFocus = null;

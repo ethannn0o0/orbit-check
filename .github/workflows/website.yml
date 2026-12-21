@@ -2,7 +2,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'scripts/check-site.mjs', '.github/workflows/website.yml']
+    paths: ['web/**', 'src/schema.mjs', 'scripts/check-site.mjs', '.github/workflows/website.yml']
   workflow_dispatch:
 permissions: {}
 concurrency:
