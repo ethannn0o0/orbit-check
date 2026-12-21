@@ -1,13 +1,15 @@
 {
   "name": "orbit-check-local",
   "version": "0.4.0",
-  "description": "Verify OpenCode file edits with Ollama, compare local and community results, and share reproducible reports on Discourse.",
+  "description": "DiffBrew verifies OpenCode file edits with Ollama, compares community results and prepares reports for SudoCafe.",
   "type": "module",
   "license": "MIT",
   "engines": {
     "node": ">=22.14"
   },
   "bin": {
+    "diffbrew": "bin/orbit-check.mjs",
+    "diffbrew-ui": "bin/desktop.mjs",
     "orbit-check": "bin/orbit-check.mjs",
     "orbit-check-ui": "bin/desktop.mjs",
     "orbit-check-registry": "bin/registry.mjs"

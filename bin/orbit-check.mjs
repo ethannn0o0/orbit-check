@@ -4,7 +4,7 @@ import { Problem } from '../src/ollama.mjs';
 import { label } from '../src/labels.mjs';
 import { save, stageText, summary } from '../src/report.mjs';
 
-const help = `Orbit Check ${VERSION} · Node.js 22.14+ · OpenCode 2.x
+const help = `DiffBrew ${VERSION} · Node.js 22.14+ · OpenCode 2.x
   orbit-check list
   orbit-check doctor --model qwen3.5:4b
   orbit-check run --model qwen3.5:4b --repeat 3 --out my-results
@@ -38,7 +38,7 @@ async function main() {
     if (opts.command==='version') return console.log(VERSION);
     const zh=opts.lang==='zh';
     opts.signal=stop.signal;
-    if (!opts.json) console.error('Orbit Check '+VERSION+'  /  '+opts.command);
+    if (!opts.json) console.error('DiffBrew '+VERSION+'  /  '+opts.command);
     const r=await check(opts,s=>{
       if (!opts.json) {
         console.error((s.ok?'✓ ':'× ')+stageText(s,opts.lang));

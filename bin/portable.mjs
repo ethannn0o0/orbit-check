@@ -12,7 +12,7 @@ async function portable() {
   const cancel = () => controller.abort();
   process.once('SIGINT', cancel);
   process.once('SIGTERM', cancel);
-  console.log('Orbit Check · ' + model + ' · 正在启动独立的本地 Ollama，首次加载可能需要几分钟。');
+  console.log('DiffBrew · ' + model + ' · 正在启动独立的本地 Ollama，首次加载可能需要几分钟。');
   try {
     await withRuntime(process.argv[2], controller, async ({ port, opencode: oc }) => {
       const opts = parse(['run', '-m', model, '--opencode', oc, '--port', String(port), '--lang', 'zh']);

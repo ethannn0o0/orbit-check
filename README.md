@@ -1,12 +1,25 @@
-# Orbit Check
+# DiffBrew
+
+**Can your local model change one line without touching its neighbors?** DiffBrew runs OpenCode with Ollama in a fresh directory and checks the file on disk.
+
+**你的本地模型能只改对这一行吗？** DiffBrew 让 OpenCode 调用 Ollama，在临时目录里真实编辑文件。它会核对读写记录和完整文件，发现漏改、误改和多改。
+
+[中文使用指南](README.zh-CN.md) · [English guide](#install-the-desktop-workspace) · [SudoCafe 复测现场](https://sudocafe.com/t/topic/54) · [MIT](LICENSE)
+
+```diff
+-status=pending
++status=ready
+```
+
+On one Windows PC, Llama 3.1 8B passed the native tool test and missed the target line in **3 of 3 edits**. [Retest on your machine](https://github.com/ethannn0o0/orbit-check/discussions/1).
+
+同一台 Windows 电脑上，Llama 3.1 8B 通过了原生工具调用测试，三次文件编辑都没写入目标行。[带着你的结果来对照](https://ethannn0o0.github.io/orbit-check/?lang=zh#retest)。
 
 [Website](https://ethannn0o0.github.io/orbit-check/) · [Download v0.4.0](https://github.com/ethannn0o0/orbit-check/releases/latest) · [Public compatibility registry](https://ethannn0o0.github.io/orbit-check-registry/) · [Discussions](https://github.com/ethannn0o0/orbit-check/discussions)
 
-[简体中文](README.zh-CN.md) · [Test protocol and pilot results](RESULTS.md) · [MIT](LICENSE)
+> v0.4.0 was released as **Orbit Check**. The existing downloads, commands and report format still work. 旧版安装包、启动命令和报告格式保持兼容。
 
-Did the local coding agent actually edit the file? Test an installed Ollama model with OpenCode 2.x. A successful EDIT-01 requires completed read and edit events **and** an exact on-disk result. A new directory, profile and session are used for every attempt.
-
-Orbit Check 0.4.0 includes a bilingual desktop workspace, a command line and an optional moderated registry. The application uses the [SQLite module bundled with Node.js](https://nodejs.org/api/sqlite.html) and has no runtime npm dependencies.
+DiffBrew includes a bilingual desktop workspace, a CLI and an optional moderated registry. Each EDIT-01 pass requires completed read and edit events and an exact file match. [Test protocol and pilot results](RESULTS.md)
 
 ## Join the first community retest
 
@@ -24,7 +37,7 @@ The [lab table](https://ethannn0o0.github.io/orbit-check/#results) has 14 builds
 
 ## Install the desktop workspace
 
-Open the [download page](https://ethannn0o0.github.io/orbit-check/#download) or [v0.4.0 release](https://github.com/ethannn0o0/orbit-check/releases/tag/v0.4.0). The six portable archives include a [Node.js 24.24.0 runtime](https://nodejs.org/dist/v24.24.0/) and the upstream license. No administrator access, global Node installation or npm dependencies are required. Desktop languages are English and Simplified Chinese. These are community packages without an Orbit Check code signature or Apple notarization. Keep operating system safeguards enabled.
+Open the [download page](https://ethannn0o0.github.io/orbit-check/#download) or [v0.4.0 release](https://github.com/ethannn0o0/orbit-check/releases/tag/v0.4.0). The six portable archives include a [Node.js 24.24.0 runtime](https://nodejs.org/dist/v24.24.0/) and the upstream license. No administrator access, global Node installation or npm dependencies are required. Desktop languages are English and Simplified Chinese. These are community packages without a project code signature or Apple notarization. Keep operating system safeguards enabled.
 
 - **Windows x64 / ARM64** — Extract the entire matching ZIP. Open `Start Orbit Check.cmd`. Leave the console open. PowerShell users can run `.\orbit-check.cmd list` in the extracted folder.
 - **macOS Apple silicon / Intel and Linux x64 / ARM64** — Download the release's `install.sh` into an empty folder, inspect it and verify its hash against the release. Run `sh install.sh --start` there. It selects the matching archive, verifies its pinned SHA-256, tests the runtime and installs under `~/.local/share/orbit-check`. Open it later with `"$HOME/.local/bin/orbit-check"`. No edits to your shell profile. Use Linux with glibc, not musl.

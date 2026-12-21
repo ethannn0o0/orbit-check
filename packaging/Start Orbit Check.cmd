@@ -1,13 +1,13 @@
 @echo off
 setlocal DisableDelayedExpansion
-title Orbit Check
+title DiffBrew
 set "NODE_OPTIONS="
 set "NODE_PATH="
 set "NODE_REPL_EXTERNAL_MODULE="
 if not exist "%~dp0runtime\node.exe" goto missing
 if not exist "%~dp0app\bin\desktop.mjs" goto missing
 echo.
-echo    Orbit Check  /  Local workspace
+echo    DiffBrew  /  Local workspace
 echo    Keep this window open while using the app.
 echo    If the browser does not open, visit the local address printed below.
 echo.

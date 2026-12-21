@@ -3,27 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#031620" />
+    <meta name="theme-color" content="#211f1b" />
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"
     />
-    <title>Orbit Check — OpenCode and Ollama file edit tests</title>
+    <title>DiffBrew — OpenCode and Ollama file edit tests</title>
     <meta
       name="description"
       content="Compare real local LLM file edits in OpenCode with Ollama. Inspect per-attempt evidence, repeat the test on your machine, and contribute your result."
     />
     <link rel="canonical" href="https://ethannn0o0.github.io/orbit-check/" />
-    <meta property="og:title" content="Orbit Check — Did your model edit the file?" />
+    <meta property="og:title" content="DiffBrew — Did your model edit the file?" />
     <meta
       property="og:description"
       content="One real file. Three fresh attempts. Compare OpenCode + Ollama results and repeat the experiment locally."
     />
-    <meta property="og:image" content="https://ethannn0o0.github.io/orbit-check/assets/share.jpg" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ethannn0o0.github.io/orbit-check/" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="assets/orbit.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
@@ -34,7 +33,7 @@
     <header>
       <div class="wrap bar">
         <a href="./" class="brand"
-          ><img src="assets/orbit.svg" alt="" width="40" height="40" />Orbit Check</a
+          ><img src="assets/orbit.svg" alt="" width="40" height="40" />DiffBrew</a
         >
         <nav id="links">
           <a href="#results" data-t="results">Model results</a>
@@ -63,14 +62,6 @@
     <main>
       <section class="hero">
         <div class="wrap">
-          <img
-            class="art"
-            src="assets/observatory.webp"
-            fetchpriority="high"
-            alt=""
-            width="1536"
-            height="1024"
-          />
           <div class="intro">
             <a class="eyebrow" href="https://github.com/ethannn0o0/orbit-check/releases/tag/v0.4.0"
               ><span class="spark"></span>v0.4.0<span class="slash">/</span
@@ -95,6 +86,14 @@
               /></a>
             </div>
             <small data-t="requires">Windows · macOS · Linux · Node.js included</small>
+          </div>
+          <div class="specimen">
+            <div class="file-name"><strong>orbit.txt</strong><span data-t="expected">Expected diff</span></div>
+            <pre><code><span>  task=&lt;id&gt;</span><span class="removed">- status=pending</span><span class="added">+ status=ready</span><span>  keep=blue</span></code></pre>
+            <div class="trial"><strong>llama3.1:8b</strong><span>46e0c10c039e</span></div>
+            <div class="trial"><span data-t="nativeRun">Native call</span><b>PASS</b></div>
+            <div class="trial"><span>EDIT-01</span><strong>F03 · F03 · F03</strong></div>
+            <a href="https://sudocafe.com/t/topic/54" data-t="caseStudy">Read the field notes on SudoCafe ↗</a>
           </div>
         </div>
       </section>
@@ -149,12 +148,13 @@
       <section id="download">
         <div class="wrap block install-layout">
           <div>
-            <div class="eyebrow">Orbit Check / v0.4.0</div>
+            <div class="eyebrow">DiffBrew / v0.4.0</div>
             <h2 data-t="getTitle">Ready to run locally.</h2>
             <p data-t="getIntro">
               Browse 14 reports offline. For a live test, start Ollama and use an installed model with
               OpenCode 2.x.
             </p>
+            <p data-t="legacy">The v0.4.0 packages and launchers still use our former name, Orbit Check.</p>
             <div class="platforms" role="group" aria-label="Operating system">
               <button data-os="win" aria-pressed="true">Windows</button>
               <button data-os="darwin" aria-pressed="false">macOS</button>
@@ -230,10 +230,7 @@
           ><span data-t="setupTask">No model installed? Check the setup guide on Mac or Linux</span
           ><img class="icon" src="assets/icons/arrow-up-right.svg" alt=""
         /></a>
-        <p class="caption" data-t="follow">
-          Subscribe to the retest thread for results and Orbit Forum updates. The forum is currently in
-          private preview.
-        </p>
+        <p class="caption"><a class="link" href="https://sudocafe.com/t/topic/54" data-t="follow">Read the Llama 3.1 retest on SudoCafe ↗</a></p>
         <p class="caption" data-t="privacy">
           Local by default. GitHub submissions are public and reviewed before inclusion. All languages
           welcome.
@@ -243,7 +240,7 @@
     <footer>
       <div class="wrap bar">
         <a href="./" class="brand"
-          ><img src="assets/orbit.svg" alt="" width="35" height="35" />Orbit Check</a
+          ><img src="assets/orbit.svg" alt="" width="35" height="35" />DiffBrew</a
         >
         <a href="https://github.com/ethannn0o0/orbit-check#quick-start" data-t="docs">Setup guide</a>
         <a href="https://github.com/ethannn0o0/orbit-check/blob/main/LICENSE">MIT</a>

@@ -11,7 +11,7 @@ export function contribution(row) {
   return [
     consent,
     '',
-    'Orbit Check · EDIT-01 · ' + report.model.name + ' · ' + id,
+    'DiffBrew · EDIT-01 · ' + report.model.name + ' · ' + id,
     '',
     '```json',
     JSON.stringify({ id, report, device: device ?? null }),

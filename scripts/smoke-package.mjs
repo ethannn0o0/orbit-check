@@ -86,7 +86,7 @@ async function start(cwd, installedMode) {
       assert.equal(r.status, 200);
       return r.json();
     };
-    assert.match(await (await fetch(url)).text(), /Orbit Check/);
+    assert.match(await (await fetch(url)).text(), /DiffBrew/);
     const state = await post('state');
     assert.equal(state.version, version);
     assert.equal(state.rows.length, 14);

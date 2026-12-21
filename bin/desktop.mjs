@@ -62,7 +62,7 @@ process.once('SIGINT', close);
 process.once('SIGTERM', close);
 ui.server.listen(Number(o.listen), '127.0.0.1', async () => {
   const url = 'http://127.0.0.1:' + ui.server.address().port + '/' + (o.lang ? '#' + o.lang : '');
-  console.log('Orbit Check  ' + url);
+  console.log('DiffBrew  ' + url);
   if (+o.idle > 0)
     setInterval(() => {
       if (!ui.busy() && Date.now() - last > Number(o.idle) * 1000) close();

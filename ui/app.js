@@ -130,8 +130,8 @@ function msg(e) {
     {
       BUSY: t('有一项检测正在进行', 'A test is already running'),
       INVALID_RECORD: t(
-        '记录无效。请选择完整的 EDIT-01 实测 JSON 或 Orbit 数据包。',
-        'Choose a complete EDIT-01 result or an Orbit data pack.',
+        '记录无效。请选择完整的 EDIT-01 实测 JSON 或 DiffBrew 数据包。',
+        'Choose a complete EDIT-01 result or a DiffBrew data pack.',
       ),
       OLL_IO: t('无法连接 Ollama，请检查服务和端口。', 'Cannot reach Ollama. Check the port.'),
       TOO_LARGE: t('文件过大，请拆分数据包。', 'Please split the data pack.'),
@@ -359,7 +359,7 @@ function layout() {
       )
       .join('');
   const d = state.device;
-  root.innerHTML = `<aside><div class="brand"><img src="/orbit.svg" alt="">Orbit Check</div>
+  root.innerHTML = `<aside><div class="brand"><img src="/orbit.svg" alt="">DiffBrew</div>
  <div class="k">${t('工作台', 'Workspace')}</div><nav>${nav([
    ['library', 'globe'],
    ['run', 'run'],
@@ -371,7 +371,7 @@ function layout() {
  ])}</nav>
  <div class="push"></div><div class="machine"><div class="row">${icon('chip')}${t('本机硬件', 'This device')}</div><strong>${esc(gpuName(d) || 'CPU')}</strong><small>${esc(mem(d)).replace(' · ', '<wbr> · ')}</small></div>
  <nav>${nav([['settings', 'settings']])}</nav><div class="version between"><span>v${state.version}</span>${btn('exit', t('退出', 'Quit'), 'exit', 'icon')}</div></aside>
- <main><div class="top"><div class="row">${btn('menu', t('导航', 'Menu'), 'menu', 'icon mobilenav')}<span class="hide-sm">Orbit Check</span><span class="hide-sm">${icon('arrow')}</span><span class="here">${pages()[page]}</span></div>
+ <main><div class="top"><div class="row">${btn('menu', t('导航', 'Menu'), 'menu', 'icon mobilenav')}<span class="hide-sm">DiffBrew</span><span class="hide-sm">${icon('arrow')}</span><span class="here">${pages()[page]}</span></div>
  <div class="row"><span class="inline hide-sm"><span class="dot"></span>${t('本地数据库', 'Local database')}</span><span class="divid hide-sm"></span>${btn('lang', en ? '中文' : 'English', 'globe', 'locale')}${btn('nav:settings', t('设置', 'Settings'), 'settings', 'icon')}</div></div><div class="area" id="area"></div></main>`;
   document.documentElement.lang = en ? 'en' : 'zh-CN';
   if (page === 'library' || page === 'history') library();
@@ -563,7 +563,7 @@ function details(r) {
     [t('原生工具调用', 'Native tool call'), native],
     [t('请求上下文', 'Requested context'), r.device?.requestedContext],
     [t('测试时间 · UTC', 'Tested · UTC'), a.utc.slice(0, 19).replace('T', ' ')],
-    ['Orbit Check', a.version],
+    ['DiffBrew', a.version],
   ]);
 }
 const reasons = {
@@ -878,7 +878,7 @@ function exchangePage() {
     ) +
       `
  <div class="stack"><div class="grid2">
- <section class="panel pad stack"><h2 class="row">${icon('import')}${t('导入实测', 'Import results')}</h2><p>${t('读取 Orbit Check 的 report.json 或兼容库数据包，导入前先预览，重复记录自动跳过。', 'Preview a report.json or data pack. Duplicate records are skipped.')}</p>${btn('import', t('选择文件或粘贴', 'Select or paste'), 'import')}</section>
+ <section class="panel pad stack"><h2 class="row">${icon('import')}${t('导入实测', 'Import results')}</h2><p>${t('读取 DiffBrew 的 report.json 或兼容库数据包，导入前先预览，重复记录自动跳过。', 'Preview a report.json or data pack. Duplicate records are skipped.')}</p>${btn('import', t('选择文件或粘贴', 'Select or paste'), 'import')}</section>
  <section class="panel pad stack"><h2 class="row">${icon('export')}${t('导出数据包', 'Export a pack')}</h2><p>${t('仅包含测试结果与环境字段，不包含日志。多个报告可在其他设备合并。', 'Portable results without raw logs. Merge reports on another device.')}</p>${btn('export:all', t('导出全部', 'Export all'), 'export', 'btn', !state.rows.length ? 'disabled' : '')}</section></div>
  <section class="panel pad stack"><div class="between"><h2 class="row">${icon('globe')}${t('全球社区数据源', 'Community registry')}</h2>${state.registry ? btn('sync', t('同步已审核数据', 'Sync approved'), 'sync', 'btn primary') : '<span class="tag na">' + t('未连接', 'Offline') + '</span>'}</div>
  ${state.registry === portal ? '<div class="row wrap">' + link(portal + '/', t('查看公共数据库', 'Browse public data'), 'globe') + link(registryRepo + '/issues', t('查看投稿', 'Submissions'), 'file') + '</div><div class="callout">' + t('手动同步只下载已收录的报告。投稿需要登录 GitHub，议题提交后立即公开，审核通过才进入数据库。', 'Sync downloads reviewed reports only. Contributions require GitHub sign-in. Issues are public immediately and reviewed before inclusion.') + '</div>' : state.registry ? '<p>' + esc(state.registry) + '</p>' : '<p>' + t('本机可离线使用。要与其他设备同步，请在启动时指定已部署的社区服务地址。', 'Offline mode. Start the app with a configured registry for shared results.') + '</p><code>--registry https://registry.example.org</code>'}
@@ -1046,7 +1046,7 @@ async function act(action, el) {
     exiting = true;
     dialog.close();
     root.innerHTML =
-      '<div class="empty"><h1>Orbit Check</h1><p>' +
+      '<div class="empty"><h1>DiffBrew</h1><p>' +
       t('服务已关闭，可以关闭窗口。', 'Service stopped. You can close this window.') +
       '</p></div>';
     return;
@@ -1134,8 +1134,8 @@ async function act(action, el) {
       if (!topic)
         return toast(
           t(
-            '请输入 Orbit Check 的 GitHub 讨论地址或编号',
-            'Enter an Orbit Check discussion URL or number',
+            '请输入 DiffBrew 的 GitHub 讨论地址或编号',
+            'Enter a DiffBrew discussion URL or number',
           ),
         );
     }

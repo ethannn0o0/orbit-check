@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>Orbit Check · EDIT-01</title>
+<title>DiffBrew · EDIT-01</title>
 <style>
 :root{--ink:#162f42;--muted:#53687a;--accent:#125e58;--paper:#fbfaf6;--line:#d7e1df;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.58 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}button,textarea{font:inherit;color:inherit}button{font-size:14px;padding:9px 15px;border:1px solid #b8cacc;background:white;border-radius:9px;font-weight:650;cursor:pointer;line-height:1.55}
@@ -36,7 +36,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 26px}.hint{font-size:12p
 @media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.hero{gap:20px;padding:24px}.preview{justify-content:flex-start}.grid{gap:12px}aside,article{padding:20px}.meta{display:none}.preview button{padding:7px 9px}.preview{margin:16px 0}.diff{font-size:13px}.diff div{padding:0 10px}.ops{gap:6px}}
 @media(max-width:390px){.hero{padding:18px}.step{padding-left:30px}.preview button{font-size:12px}.brand{font-size:20px}header{padding:16px 0}h1{font-size:25px}}
 </style></head><body>
-<main><header><strong class="brand"><i class="sign"></i>Orbit Check</strong><div class="ops"><span class="meta">EDIT-01 / V0.1 &nbsp; </span><button id="lang">English</button></div></header>
+<main><header><strong class="brand"><i class="sign"></i>DiffBrew</strong><div class="ops"><span class="meta">EDIT-01 / V0.1 &nbsp; </span><button id="lang">English</button></div></header>
 <div class="hero"><div><div class="eyebrow">ORBIT FORUM &nbsp; / &nbsp; LOCAL AI</div><h1 data-k="title"></h1><p data-k="intro"></p></div>
 <div class="panel" aria-label="Expected diff"><div class="bar"><i></i><span id="fname"></span></div>
 <div class="diff"><div id="ident"></div><div class="old">− status=pending</div><div class="new">+ status=ready</div><div>  keep=blue</div></div></div></div>
@@ -94,7 +94,7 @@ function render(){
  $('status').textContent=t[code][0];$('next').textContent=t[code][1];$('remark').textContent=t.note[mode];
  $('box').dataset.kind=code==='WAIT'?'waiting':code==='PASS'?'pass':'fail';
  const ok=mode===2&&['PASS','F01','F02','F03'].includes(code);$('report').hidden=!ok;
- $('text').value=ok?['**Orbit Check · EDIT-01 v0.1 · '+code+'**',t[code][0]+' · '+t.label,'',...t.fields.map(x=>'- '+x+' / ___')].join('\n'):'';
+ $('text').value=ok?['**DiffBrew · EDIT-01 v0.1 · '+code+'**',t[code][0]+' · '+t.label,'',...t.fields.map(x=>'- '+x+' / ___')].join('\n'):'';
  $('msg').textContent=$('done').textContent='';
 }
 function setResult(value,kind){revision++;mode=kind;code=value;render()}

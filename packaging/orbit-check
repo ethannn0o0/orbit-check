@@ -16,7 +16,7 @@ export PATH
 case "${1-}" in
   ''|desktop)
     if [ "$#" -gt 0 ]; then shift; fi
-    echo "Orbit Check  /  Local workspace"
+    echo "DiffBrew  /  Local workspace"
     echo "Keep this window open. If needed, open the local URL below in your browser."
     if [ -z "${ORBIT_CHECK_NO_OPEN-}" ] && { [ "$(uname -s)" = Darwin ] || [ -n "${DISPLAY-}${WAYLAND_DISPLAY-}" ]; }; then
       set -- --open "$@"

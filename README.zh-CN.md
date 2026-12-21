@@ -1,4 +1,15 @@
-# Orbit Check 0.4.0
+# DiffBrew
+
+**你的模型会调用工具，也能改对文件吗？** DiffBrew 用 OpenCode 和 Ollama 实测本地模型。每轮都新建一个临时目录，只允许改动三行文件中的一行，随后逐行核对实际结果。测试默认留在本机。
+
+```diff
+-status=pending
++status=ready
+```
+
+[English](README.md) · [在 SudoCafe 查看复测案例](https://sudocafe.com/t/topic/54) · [安装与启动](#安装与启动)
+
+> DiffBrew 原名 Orbit Check。v0.4.0 下载包和命令仍使用旧名，历史报告可以继续导入。
 
 [中文官网](https://ethannn0o0.github.io/orbit-check/?lang=zh) · [下载最新版](https://github.com/ethannn0o0/orbit-check/releases/latest) · [全球兼容库](https://ethannn0o0.github.io/orbit-check-registry/) · [讨论区](https://github.com/ethannn0o0/orbit-check/discussions)
 
@@ -9,8 +20,6 @@
 同一台电脑用 [Windows 0.4.0 解压包](docs/retests/windows-0.4.0.json)又测了一组，原生调用通过，文件编辑三轮均为 F03。两组共六次编辑均缺少目标行。新一组单独保存，不计入原有 14 份数据。欢迎分享其他机器的结果。
 
 [English](README.md) · [实测记录与测试协议](RESULTS.md) · [MIT 许可](LICENSE)
-
-它能检查 Ollama 的结构化工具调用，并让 OpenCode 在临时目录里实际修改一份三行文件。只有成功读取、成功编辑、文件内容正确三项同时满足，文件测试才通过。
 
 ## 安装与启动
 

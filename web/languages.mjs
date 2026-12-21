@@ -5,6 +5,10 @@ export const translations = {
   method: ['测试方法', 'テスト方法'],
   community: ['社区', 'コミュニティ'],
   open: ['开源项目', 'オープンソース'],
+  expected: ['预期改动', '期待する差分'],
+  nativeRun: ['原生工具调用', 'ツール呼び出し'],
+  caseStudy: ['到 SudoCafe 看复测记录 ↗', 'SudoCafe で検証記録を読む ↗'],
+  legacy: ['v0.4.0 安装包和启动器仍使用项目原名 Orbit Check。', 'v0.4.0 の配布ファイルとランチャーは旧名 Orbit Check のままです。'],
   headline: ['你的模型真的', 'モデルは本当に'],
   accent: ['改对文件了吗？', 'ファイルを編集した？'],
   intro: [
@@ -12,7 +16,7 @@ export const translations = {
     'OpenCode と Ollama でローカルモデルをテスト。ツールの呼び出しと、実際に保存された変更を照合します。',
   ],
   download: ['下载工具', 'ダウンロード'],
-  getTitle: ['在本机运行 Orbit Check', '手元の環境で始める'],
+  getTitle: ['在本机运行 DiffBrew', '手元の環境で始める'],
   getIntro: [
     '打开即可离线查看 14 份报告。实测请先启动 Ollama，准备本地模型和 OpenCode 2.x。',
     '14 件のレポートをオフラインで閲覧できます。実測には Ollama、インストール済みのモデル、OpenCode 2.x が必要です。',
@@ -57,8 +61,8 @@ export const translations = {
     'モデルがなくても Mac や Linux の導入手順を確認できます',
   ],
   follow: [
-    '订阅复测讨论，关注最新结果与 Orbit Forum 开放进展。论坛目前为受限预览。',
-    '再テストの議論を購読すると、結果と Orbit Forum の公開に向けた情報を追えます。現在フォーラムは限定公開です。',
+    '在 SudoCafe 查看 Llama 3.1 复测记录 ↗',
+    'SudoCafe で Llama 3.1 の検証記録を読む ↗',
   ],
   privacy: [
     '测试默认在本地完成。提交到 GitHub 的内容立即公开，审核后才会收录。欢迎使用任何语言。',

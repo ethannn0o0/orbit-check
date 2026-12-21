@@ -25,7 +25,7 @@ export function forumCard(
   const native = r.stages.find((s) => s.id === 'native').code;
   const codes = r.stages.filter((s) => s.id === 'edit').map((s) => s.code);
   const title =
-    '[Orbit Check] ' +
+    '[DiffBrew] ' +
     r.model.name +
     ' · ' +
     r.os +
@@ -46,7 +46,7 @@ export function forumCard(
           .join(' · ')
       : '';
   const body = [
-    '**Orbit Check ' + r.version + ' · EDIT-01**',
+    '**DiffBrew ' + r.version + ' · EDIT-01**',
     '',
     '- ' +
       t('模型', 'Model') +
@@ -91,8 +91,8 @@ export function forumCard(
       ? [
           '',
           t(
-            '复制下面的 JSON，在 Orbit Check 的「数据同步」页预览后导入。',
-            'Copy the JSON into Data exchange in Orbit Check to preview and import.',
+            '复制下面的 JSON，在 DiffBrew 的「数据同步」页预览后导入。',
+            'Copy the JSON into Data exchange in DiffBrew to preview and import.',
           ),
           '```json',
           JSON.stringify({ id, report: r, device: includeHardware ? device : null }),

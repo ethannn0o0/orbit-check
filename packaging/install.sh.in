@@ -1,10 +1,10 @@
 #!/bin/sh
-# Orbit Check. User-local install. No shell profile, system services or sudo.
+# DiffBrew. User-local install. No shell profile, system services or sudo.
 set -eu
 umask 077
 unset CDPATH NODE_OPTIONS NODE_PATH
 version='@VERSION@'
-fail() { printf '%s\n' "Orbit Check: $*" >&2; exit 1; }
+fail() { printf '%s\n' "DiffBrew: $*" >&2; exit 1; }
 usage() {
   echo 'Usage: sh install.sh [--archive /path/to/archive.tar.gz] [--start]'
   echo '       sh install.sh --uninstall'
@@ -35,7 +35,7 @@ owned() {
   [ -d "$root" ] && [ -f "$root/.orbit-owner" ] && [ ! -L "$root/.orbit-owner" ] &&
     [ "$(cat "$root/.orbit-owner")" = 'orbit-check-user-v1' ]
 }
-if [ -e "$root" ]; then owned || fail 'The installation directory already exists and is not managed by Orbit Check.'; fi
+if [ -e "$root" ]; then owned || fail 'The installation directory already exists and is not managed by DiffBrew.'; fi
 if [ -e "$link" ] || [ -L "$link" ]; then
   [ -L "$link" ] && [ "$(readlink "$link")" = "$root/active/orbit-check" ] ||
     fail 'An unrelated command exists at ~/.local/bin/orbit-check. Use the portable archive instead.'
@@ -48,7 +48,7 @@ if [ "$action" = uninstall ]; then
     for dir in "$root"/build-*; do
       [ -d "$dir" ] && [ ! -L "$dir" ] && [ -f "$dir/.orbit-build" ] || continue
       [ "$(cat "$dir/.orbit-build")" = 'orbit-check-bundle-v1' ] || continue
-      for part in app runtime orbit-check 'Start Orbit Check.command' README.txt .orbit-build; do
+      for part in app runtime orbit-check 'Start DiffBrew.command' README.txt .orbit-build; do
         rm -rf "$dir/$part"
       done
       rmdir "$dir" 2>/dev/null || true
@@ -56,7 +56,7 @@ if [ "$action" = uninstall ]; then
     rm "$root/.orbit-owner"
     rmdir "$root" 2>/dev/null || echo 'Unrecognized files kept in the program directory.'
   fi
-  echo 'Orbit Check removed. Your reports and local history are preserved.'
+  echo 'DiffBrew removed. Your reports and local history are preserved.'
   exit 0
 fi
 os=$(uname -s)
@@ -78,7 +78,7 @@ case "$target" in
   *) fail 'Unavailable build.' ;;
 esac
 file="Orbit-Check-$version-$target.tar.gz"
-printf '\nOrbit Check %s   /   %s\n' "$version" "$target"
+printf '\nDiffBrew %s   /   %s\n' "$version" "$target"
 mkdir -p "$bin" "$root"
 if ! owned; then printf '%s\n' 'orbit-check-user-v1' > "$root/.orbit-owner"; fi
 tmp=$(mktemp -d "$root/.stage.XXXXXXXX") || fail 'Unable to create a staging area.'
@@ -117,7 +117,7 @@ fi
 ln -s "$dest" "$tmp/active"
 if [ ! -L "$link" ]; then ln -s "$root/active/orbit-check" "$link"; fi
 "$dest/runtime/node" -e "require('node:fs').renameSync(process.argv[1], process.argv[2])" "$tmp/active" "$root/active"
-printf '\nReady. Run this command to open Orbit Check\n  "$HOME/.local/bin/orbit-check"\n'
+printf '\nReady. Run this command to open DiffBrew\n  "$HOME/.local/bin/orbit-check"\n'
 echo 'For CLI help use "$HOME/.local/bin/orbit-check" --help'
 echo 'Offline reports are ready. Live tests use your own Ollama, model and OpenCode 2.x.'
 if [ "$start" = yes ]; then "$link"; fi
