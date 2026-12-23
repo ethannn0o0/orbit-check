@@ -676,9 +676,9 @@ function readiness(models) {
     ${item(oc, 'OpenCode', client.version || (client.error === 'OC_VERSION' ? t('需要 2.x','Requires 2.x') : client.error === 'OC_MISSING' ? missing : t('检查失败','Check failed')))}
     ${item(count,t('本地模型','Local models'),oll ? count : '—')}</div>
     ${oll && oc && count ? '' : '<div class="helpSteps">' +
-      (!oll ? '<p>'+ t('打开本机 Ollama 应用或运行 ollama serve，随后刷新。','Start your local Ollama app or run ollama serve, then refresh.') + ' <a target="_blank" rel="noreferrer" href="https://ollama.com/download">Ollama ↗</a></p>' : '') +
-      (!oc ? '<p>'+ t('安装原生 OpenCode 2.x，把程序加入 PATH 后重启工作台。','Install native OpenCode 2.x, add it to PATH and reopen the workspace.')+' <a target="_blank" rel="noreferrer" href="https://github.com/anomalyco/opencode/releases">OpenCode ↗</a></p>' : '') +
-      (oll && !count ? '<p>'+ t('请先安装一个本地模型，核对许可和磁盘空间，再点刷新。','Install a local model after checking its license and size, then refresh.')+' <a target="_blank" rel="noreferrer" href="https://ollama.com/library">Ollama Library ↗</a></p>':'') +
+      (!oll ? '<p>'+ t('打开本机 Ollama 应用或运行 ollama serve，随后刷新。','Start your local Ollama app or run ollama serve, then refresh.') + ' <a target="_blank" rel="noreferrer" href="https://ollama.com/download">Ollama</a></p>' : '') +
+      (!oc ? '<p>'+ t('安装原生 OpenCode 2.x，把程序加入 PATH 后重启工作台。','Install native OpenCode 2.x, add it to PATH and reopen the workspace.')+' <a target="_blank" rel="noreferrer" href="https://github.com/anomalyco/opencode/releases">OpenCode</a></p>' : '') +
+      (oll && !count ? '<p>'+ t('请先安装一个本地模型，核对许可和磁盘空间，再点刷新。','Install a local model after checking its license and size, then refresh.')+' <a target="_blank" rel="noreferrer" href="https://ollama.com/library">Ollama Library</a></p>':'') +
       '</div>'}
     <button class="btn" data-act="models" ${job?.running?'disabled':''}>${icon('sync')}${t('重新检查','Check again')}</button>
   </div>`;

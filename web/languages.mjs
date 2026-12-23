@@ -7,7 +7,7 @@ export const translations = {
   open: ['开源项目', 'オープンソース'],
   expected: ['预期改动', '期待する差分'],
   nativeRun: ['原生工具调用', 'ツール呼び出し'],
-  caseStudy: ['到 SudoCafe 看复测记录 ↗', 'SudoCafe で検証記録を読む ↗'],
+  caseStudy: ['到 SudoCafe 看复测记录', 'SudoCafe で検証記録を読む'],
   legacy: ['v0.4.0 安装包和启动器仍使用项目原名 Orbit Check。', 'v0.4.0 の配布ファイルとランチャーは旧名 Orbit Check のままです。'],
   headline: ['你的模型真的', 'モデルは本当に'],
   accent: ['改对文件了吗？', 'ファイルを編集した？'],
@@ -61,8 +61,8 @@ export const translations = {
     'モデルがなくても Mac や Linux の導入手順を確認できます',
   ],
   follow: [
-    '在 SudoCafe 查看 Llama 3.1 复测记录 ↗',
-    'SudoCafe で Llama 3.1 の検証記録を読む ↗',
+    '在 SudoCafe 查看 Llama 3.1 复测记录',
+    'SudoCafe で Llama 3.1 の検証記録を読む',
   ],
   privacy: [
     '测试默认在本地完成。提交到 GitHub 的内容立即公开，审核后才会收录。欢迎使用任何语言。',

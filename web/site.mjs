@@ -21,7 +21,6 @@ const link = (url, text) =>
   url +
   '">' +
   text +
-  icon('arrow-up-right') +
   '</a>';
 let expanded = false,
   timer,
@@ -110,7 +109,6 @@ function renderDownloads() {
     repo +
     '#install-the-desktop-workspace">' +
     localText('Setup, security & removal', '安装、安全说明与卸载', '導入と削除の手順') +
-    icon('arrow-up-right') +
     '</a>';
   if (!win) $('#installCopy').onclick = () => copy(verifyCommand(platform));
 }
@@ -308,7 +306,7 @@ function openPanel(row) {
     </div>
     <p>${t('contribute')}</p>
     <div class="links">${link(repo + '/discussions?query=' + encodeURIComponent('"' + row.name + '" "EDIT-01"'), ['Find related discussions', '查找相关讨论', '関連する議論を探す'][lang.selectedIndex])}</div>
-    <div class="cta"><a class="btn ink" target="_blank" rel="noreferrer" href="${registry}#contribute">${t('submit')}${icon('arrow-up-right')}</a>
+    <div class="cta"><a class="btn ink" target="_blank" rel="noreferrer" href="${registry}#contribute">${t('submit')}</a>
       <a class="btn" target="_blank" rel="noreferrer" href="${repo}/discussions/${firstRetest ? '1' : 'new?category=general'}">${t(firstRetest ? 'discuss' : 'newTopic')}</a>
       <button class="link" id="draft">${['Copy draft', '复制讨论草稿', '下書きをコピー'][lang.selectedIndex]}${icon('copy')}</button></div><p class="foot">${t('privacy')}</p>`;
   $('#cliMode').value = cliMode;
